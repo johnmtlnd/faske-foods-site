@@ -1,0 +1,36 @@
+seo:
+  title: Faske Foods | Brooklyn Private Chef Brandon Faske
+  description: Brooklyn private chef Brandon Faske cooks seasonal, plant-forward meals for in-home weekly meal prep, private dinner parties, and postpartum meals.
+  keywords:
+    - Brooklyn private chef
+    - personal chef Brooklyn
+    - in-home chef NYC
+hero:
+  # Three photos float over the big FASKE FOODS letters. Tall, tall-ish and wide shapes work best, in that order.
+  photos:
+    - image: /src/assets/uploads/hero-flowers.jpg
+      alt: A market bag overflowing with flowers and greens
+    - image: /src/assets/uploads/hero-brandon.jpg
+      alt: Brandon Faske smiling in his kitchen
+    - image: /src/assets/uploads/hero-peppers.jpg
+      alt: Fresh peppers in a market basket
+intro:
+  heading: Good food, for you
+  body: Faske Foods brings locally-sourced, seasonally-inspired meals from your kitchen to your table. Whether you need help preparing meals for the week, nourishing postpartum meals for a new family, or a feast for your holiday party or Friendsgiving, Faske Foods takes care of the cooking, because life is busy, and you deserve it.
+inquiry:
+  heading: Let’s talk food
+  body: I’d love to cook for you. Tell me what kind of help you’re looking for, and I’ll reach out personally.
+  successHeading: Something good is cooking
+  successBody: Your note is on its way to my inbox. I read every one myself.
+  nextSteps:
+    - I’ll reply by email to learn more about your household, guests, and tastes.
+    - We’ll talk through menus, dates, and any dietary needs.
+    - I shop, cook, and clean up. You enjoy the meal.
+  referralOptions:
+    - A friend or past client
+    - Instagram
+    - A Join the Table dinner
+    - Google or another search engine
+    - An AI assistant (ChatGPT, Claude, Perplexity…)
+    - Substack
+    - Somewhere else

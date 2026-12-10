@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getSite } from '../lib/content';
+import { md } from '../lib/text';
+import { page as webPage } from '../lib/schema';
+
+export async function getStaticPaths() {
+  const reserved = new Set(['home', 'story', 'services']);
+  return (await getCollection('pages', (p) => !reserved.has(p.id) && !!p.data.body)).map((p) => ({ params: { page: p.id }, props: { entry: p.data } }));
+}
+const { entry } = Astro.props;
+const site = await getSite();
+const path = `/${Astro.params.page}/`;
+const title = entry.seo.title ?? `${entry.hero?.heading} | ${site.businessName}`;
+---
+<Base page={Astro.params.page!} title={title} description={entry.seo.description} keywords={entry.seo.keywords} schema={[webPage(site, 'WebPage', path, title, entry.seo.description ?? '')]}>
+  <article class="prose-page">
+    <h1 class="display">{entry.hero?.heading}</h1>
+    <div class="prose" set:html={md(entry.body)} />
+  </article>
+</Base>

@@ -1,0 +1,68 @@
+---
+import type { Site } from '../lib/content';
+import logoSvg from '../../public/brand/logo.svg?raw';
+interface Props { page: string; site: Site; services: { id: string; data: { title: string } }[]; dark?: boolean }
+const { page, site, services, dark = false } = Astro.props;
+const cur = (p: string) => (p === page ? 'page' : undefined);
+const a = site.announcement;
+// The logo is drawn inline in currentColor so CSS can switch it: hunter on light surfaces, sand on dark ones.
+const logo = logoSvg
+  .replace(/<\?xml[^>]*>/, '')
+  .replace(/<metadata>[\s\S]*?<\/metadata>/, '')
+  .replace(/\s(id|xmlns:c2pa)="[^"]*"/g, '')
+  .replace(/\sfill="#E0D0AC"/gi, '')
+  .replace('fill="none"', 'fill="currentColor" aria-hidden="true" focusable="false"')
+  .replace(/(\d+\.\d{2})\d+/g, '$1')
+  .replace(/>\s+</g, '><')
+  .trim();
+---
+<a class="skip" href="#main">Skip to content</a>
+{a.show && a.text && (
+  <p class="announce">{a.link ? <a href={a.link}>{a.text}</a> : a.text}</p>
+)}
+<header class:list={['site-header', { 'on-dark': dark }]}>
+  <div class="bar">
+    <nav class="nav" aria-label="Primary">
+      <a href="/story/" aria-current={cur('story')}>Story</a>
+      <div class="dropdown">
+        <button type="button" aria-expanded="false" aria-controls="svc-menu" aria-current={cur('services') && 'true'}>
+          Services
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="dropdown-menu" id="svc-menu" hidden>
+          <li><a href="/services/">All services</a></li>
+          {services.map((s) => <li><a href={`/services/#${s.id}`}>{s.data.title}</a></li>)}
+        </ul>
+      </div>
+    </nav>
+    <a class="logo" href="/" aria-label={`${site.businessName} home`} set:html={logo} />
+    <nav class="nav nav--right" aria-label="Secondary">
+      <a href="/gallery/" aria-current={cur('gallery')}>Gallery</a>
+      <a href="/#inquire">Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8h20M4 14h20M4 20h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="top">
+      <a class="logo" href="/" aria-label={`${site.businessName} home`} set:html={logo} />
+      <button class="menu-btn menu-close" type="button" aria-label="Close menu">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 7l14 14M21 7L7 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a href="/" aria-current={cur('home')}>Home</a></li>
+        <li><a href="/story/" aria-current={cur('story')}>Story</a></li>
+        <li><a href="/services/" aria-current={cur('services')}>Services</a>
+          <ul class="sub">
+            {services.map((s) => <li><a href={`/services/#${s.id}`}>{s.data.title}</a></li>)}
+          </ul>
+        </li>
+        <li><a href="/gallery/" aria-current={cur('gallery')}>Gallery</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="/#inquire">Inquire</a>
+  </div>
+</header>

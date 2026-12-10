@@ -1,0 +1,78 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { getEntry } from 'astro:content';
+import { getSite } from '../lib/content';
+import { pos } from '../lib/layout';
+import { page as webPage, breadcrumbs } from '../lib/schema';
+
+const site = await getSite();
+const g = (await getEntry('gallery', 'gallery'))!.data;
+const photos = g.photos;
+const title = g.seo.title ?? `Gallery | ${site.businessName}`;
+const desc = g.seo.description ?? site.defaultDescription;
+
+// Scattered layout: the first row is one big photo plus a small one, then rows repeat four loose templates.
+// [column start, span, aspect ratio, margin-top px, scroll drift]
+type Slot = [number, number, string, number, number];
+const FIRST: Slot[] = [[2, 7, '4/3', 0, 0.05], [10, 3, '3/4', 96, 0.14]];
+const TEMPLATES: Slot[][] = [
+  [[1, 4, '3/4', 0, 0.06], [6, 3, '4/5', 104, 0.14], [10, 3, '1/1', 24, 0.09]],
+  [[2, 3, '1/1', -8, 0.12], [6, 4, '3/4', 24, 0.05], [10, 3, '3/4', -24, 0.15]],
+  [[1, 3, '3/4', 8, 0.13], [5, 3, '1/1', 0, 0.08], [9, 4, '4/5', 48, 0.11]],
+  [[3, 4, '4/5', -8, 0.07], [8, 3, '3/4', 64, 0.14]],
+];
+const rows: Slot[][] = [FIRST.slice(0, photos.length)];
+let k = rows[0].length, t = 0;
+while (k < photos.length) {
+  const tpl = TEMPLATES[t % TEMPLATES.length].slice(0, photos.length - k);
+  rows.push(tpl); k += tpl.length; t++;
+}
+const items = await Promise.all(
+  rows.flatMap((tpl, r) => tpl.map((slot, c) => ({ slot, row: r + 1, n: rows.slice(0, r).reduce((a, x) => a + x.length, 0) + c }))).map(async ({ slot, row, n }) => {
+    const photo = photos[n];
+    const full = await getImage({ src: photo.image, width: 1600, format: 'webp' });
+    return { slot, row, n, photo, full: full.src };
+  }),
+);
+const heroPhotos = [
+  { i: 3, ar: '1/1', d: [60, 6, 11, 25.5], m: [60, 5, 26, 23], speed: 0.12 },
+  { i: 1, ar: '3/4', d: [5, 14, 15, 46.5], m: [4, 7, 34, 40], speed: 0.22 },
+  { i: 5, ar: '3/4', d: [79, 40, 14, 43.5], m: [64, 52, 32, 37.8], speed: 0.3 },
+  { i: 14, ar: '4/5', d: [47, 62, 13, 37.7], m: [36, 66, 28, 31], speed: 0.18 },
+].filter((h) => photos[h.i]);
+---
+<Base page="gallery" heroUnderHeader title={title} description={desc} keywords={g.seo.keywords}
+  schema={[webPage(site, 'ImageGallery', '/gallery/', title, desc, { image: items.slice(0, 12).map((x) => ({ '@type': 'ImageObject', contentUrl: new URL(x.full, site.url).href, caption: x.photo.alt })) }), breadcrumbs(site, [['Gallery', '/gallery/']])]}>
+  <section class="hero gal-hero" aria-labelledby="gallery-title">
+    <div class="comp">
+      {heroPhotos.map((h) => (
+        <Image class="photo" src={photos[h.i].image} alt="" width={420} loading="eager" data-speed={h.speed} style={pos(h.d as any, h.m as any, `--ar:${h.ar}`)} />
+      ))}
+      <h1 id="gallery-title">Gallery</h1>
+    </div>
+  </section>
+  <section class="scatter-wrap" aria-label="Photos">
+    <ul class="scatter">
+      {items.map(({ slot: [c, s, ar, mt, drift], row, n, photo, full }) => {
+        const big = n === 0;
+        return (
+          <li style={`--c:${c};--s:${s};--r:${row};--mt:${mt}px;--ar:${ar};--ms:${big ? 2 : 1};--mmt:${big || n % 2 === 0 ? 0 : 56}px`}>
+            <button type="button" data-drift={drift} data-full={full} aria-label={`View larger: ${photo.alt}`}>
+              <Image src={photo.image} alt={photo.alt} widths={big ? [600, 900, 1400] : [360, 600, 900]} sizes={big ? '(max-width: 800px) 92vw, 56vw' : '(max-width: 800px) 46vw, 30vw'} loading="lazy" />
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <div class="stage">
+      <img src="data:," alt="">
+      <button class="close" type="button" aria-label="Close viewer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p class="count" aria-live="polite"></p>
+    </div>
+  </dialog>
+</Base>

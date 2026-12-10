@@ -1,0 +1,22 @@
+seo:
+  title: Accessibility | Faske Foods
+  description: Faske Foods aims for a website everyone can use. Here’s what that means and how to reach me if something gets in your way.
+hero:
+  heading: Accessibility
+body: |-
+  I want everyone to be able to find out about my cooking and get in touch, whatever device or assistive technology you use.
+
+  ## What I aim for
+  This site is built to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. That includes:
+
+  - Every page works with a keyboard alone, with a visible focus outline and a “Skip to content” link.
+  - Photos have text descriptions, and decorative artwork is hidden from screen readers.
+  - Text and buttons meet color-contrast requirements, and the layout reflows on small screens and when zoomed to 400%.
+  - Form fields have labels, helpful hints, and clear error messages that screen readers announce.
+  - Motion is gentle, and it switches off if your device asks for reduced motion.
+
+  ## How it’s checked
+  Every change is tested automatically for accessibility issues before it goes live, alongside manual checks with a keyboard and screen reader.
+
+  ## Something not working?
+  If anything on this site gets in your way, please [tell me through the inquiry form](/#inquire). I’ll fix it, and I’m happy to take your inquiry another way in the meantime.

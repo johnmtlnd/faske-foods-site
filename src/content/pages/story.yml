@@ -1,0 +1,30 @@
+seo:
+  title: Meet Brandon Faske | Brooklyn Private Chef | Faske Foods
+  description: Meet Brandon Faske, a Brooklyn private chef who left law for the kitchen. Seasonal, plant-forward cooking and weekly dinners that turn strangers into friends.
+  keywords:
+    - Brandon Faske
+    - Brooklyn chef
+    - supper club Brooklyn
+hero:
+  heading: Hi, I’m Brandon Faske
+portrait:
+  image: /src/assets/uploads/brandon-portrait.jpg
+  alt: Brandon Faske in his kitchen with a freshly baked cake
+bio: |-
+  **I’m a Brooklyn-based private chef, who previously worked as an attorney at the intersection of law, government, and politics.** Recently, I decided to make the pivot to a full-time culinary career.
+
+  **It started at home.** My mom cooked dinner (and packed excellent school lunches) nearly every day, and family dinner was a nightly fixture. That’s where I learned that cooking is one of the simplest, most profound ways to show people you care.
+
+  Since then I’ve taught myself everything from baking sourdough bread to making the perfect roast chicken. My cooking is inspired by countless restaurants, cookbooks, and food personalities. I’m equally as inspired by the brilliant minds that occupied the Bon Appétit Test Kitchen circa 2018 (see Alison Roman, Molly Baz, Andy Baraghani, and Claire Saffitz) as I am by my travels and the dozens of books that line the walls of my apartment. These influences show up on every plate.
+
+  Last year I spent a month as chef-in-residence at Relais de Camont, an artists’ retreat in Southwest France, and cooked alongside James Beard Award–nominated chef Kristen Essig at Stonewood Farm in the Hudson Valley.
+
+  My cooking is seasonal, plant-forward, and local whenever possible. Often, my dishes will take advantage of whole ingredients. Roasted carrots get a bright vinaigrette and toasted seeds; their tops become pesto. I’ll use the leftovers from a whole chicken to make stock, which can be used to add extra flavor to any number of dishes. My cooking is about respecting the care and effort it takes to grow food, and about how to make even the simplest or most overlooked ingredient delicious.
+
+  I can’t wait to cook for you.
+table:
+  heading: Want to try my cooking?
+  body: Come over to my place for dinner. Each week, I host a 3+ course dinner for new groups of people designed to turn strangers into friends. I’d love to host you.
+  button: Grab a seat
+  image: /src/assets/uploads/dinner-guests.jpg
+  alt: Guests gathered around Brandon’s table for dinner

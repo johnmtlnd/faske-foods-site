@@ -1,0 +1,42 @@
+businessName: Faske Foods
+chefName: Brandon Faske
+jobTitle: Private Chef
+# TODO before launch: the real domain. Used for canonical links, the sitemap and social previews.
+url: https://faskefoods.com
+# Optional. Shown in structured data for search engines and in security.txt. Leave blank to hide.
+email: ''
+phone: ''
+city: Brooklyn
+region: NY
+country: US
+areaServed:
+  - Brooklyn
+  - New York City
+instagram: https://www.instagram.com/faskefoods/
+substack: https://faskefoods.substack.com/
+partiful: https://partiful.com/u/9NVvzzVYAOtlChBU4U1H
+announcement:
+  show: false
+  text: Holiday dinner party dates are filling up. Inquire early.
+  link: /#inquire
+defaultDescription: Brooklyn private chef Brandon Faske cooks seasonal, plant-forward meals for in-home weekly meal prep, private dinner parties, and postpartum meals.
+keywords:
+  - Brooklyn private chef
+  - private chef Brooklyn
+  - personal chef Brooklyn
+  - private chef NYC
+  - in-home meal prep Brooklyn
+  - weekly meal prep service Brooklyn
+  - private dinner party chef Brooklyn
+  - postpartum meals Brooklyn
+  - postpartum meal delivery NYC
+  - seasonal plant-forward cooking
+  - supper club Brooklyn
+knowsAbout:
+  - Seasonal cooking
+  - Plant-forward cooking
+  - Meal preparation
+  - Dinner party catering
+  - Postpartum nutrition
+  - Sourdough baking
+  - Whole-ingredient cooking

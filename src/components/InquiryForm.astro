@@ -1,0 +1,201 @@
+---
+import { Image } from 'astro:assets';
+import host from '../assets/uploads/host-illustration.webp';
+interface Props {
+  copy: { heading: string; body: string; successHeading: string; successBody: string; nextSteps: string[]; referralOptions: string[] };
+  services: { id: string; data: { title: string; minimumGuests?: number } }[];
+}
+const { copy, services } = Astro.props;
+const minGuests = services.find((s) => s.id === 'dinner-parties')?.data.minimumGuests ?? 6;
+const has = (id: string) => services.some((s) => s.id === id);
+---
+<section class="inquiry" id="inquire" aria-labelledby="inquire-title">
+  <div class="inner">
+    <div class="intro">
+      <Image src={host} alt="" width={520} loading="lazy" />
+      <div>
+        <p class="eyebrow greeting" data-greeting aria-hidden="true">Hello there</p>
+        <h2 id="inquire-title" class="h1">{copy.heading}</h2>
+        <p class="lead">{copy.body}</p>
+      </div>
+    </div>
+
+    <form class="form" name="inquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" novalidate
+      data-success-heading={copy.successHeading} data-success-body={copy.successBody}>
+      <input type="hidden" name="form-name" value="inquiry">
+      <p class="bot" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <!-- Where the lead came from: filled in by the page from the visit's UTM tags and referrer. -->
+      <input type="hidden" name="utm_source">
+      <input type="hidden" name="utm_medium">
+      <input type="hidden" name="utm_campaign">
+      <input type="hidden" name="landing_page">
+      <input type="hidden" name="referrer">
+
+      <div class="error-summary" role="alert" tabindex="-1" hidden>
+        <h3>A couple of things to fix:</h3>
+        <ul></ul>
+      </div>
+
+      <fieldset id="services-set" aria-describedby="services-err">
+        <legend>I’m interested in… <span class="req">(choose one or more)</span></legend>
+        <div class="chips">
+          {services.map((s) => (
+            <label class="chip"><input type="checkbox" name="services[]" value={s.data.title} data-service={s.id}><span>{s.data.title}</span></label>
+          ))}
+        </div>
+        <span class="err" id="services-err">Pick at least one service.</span>
+      </fieldset>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="f-name-err">
+          <span class="err" id="f-name-err">Please add your name.</span>
+        </div>
+        <div class="field">
+          <label for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="f-email-hint f-email-err" spellcheck="false">
+          <span class="hint" id="f-email-hint">I’ll only use this to reply.</span>
+          <span class="err" id="f-email-err">Please add an email address I can reply to, like name@example.com.</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="f-phone-hint">
+          <span class="hint" id="f-phone-hint">If you’d rather talk it through.</span>
+        </div>
+        <div class="field">
+          <label for="f-hood">Neighborhood</label>
+          <input id="f-hood" name="neighborhood" autocomplete="address-level3" maxlength="120" placeholder="Park Slope" aria-describedby="f-hood-hint">
+          <span class="hint" id="f-hood-hint">Where you’d like me to cook for you.</span>
+        </div>
+      </div>
+
+      {has('meal-prep') && (
+        <div class="row cond" data-show="meal-prep" hidden>
+          <div class="field">
+            <label for="f-days">Days per week</label>
+            <input id="f-days" name="days_per_week" type="number" min="1" max="7" inputmode="numeric" aria-describedby="f-days-hint">
+            <span class="hint" id="f-days-hint">For weekly meal prep, 1 to 7.</span>
+          </div>
+          <div class="field">
+            <label for="f-household">People in your household</label>
+            <input id="f-household" name="household_size" type="number" min="1" max="20" inputmode="numeric">
+          </div>
+        </div>
+      )}
+
+      {has('dinner-parties') && (
+        <div class="row cond" data-show="dinner-parties" hidden>
+          <div class="field">
+            <label for="f-date">Dinner party date</label>
+            <input id="f-date" name="dinner_party_date" type="date" aria-describedby="f-date-hint">
+            <span class="hint" id="f-date-hint">Your preferred date.</span>
+          </div>
+          <div class="field">
+            <label for="f-guests">Number of guests</label>
+            <input id="f-guests" name="guests" type="number" min={minGuests} max="200" inputmode="numeric" data-min={minGuests} aria-describedby="f-guests-hint f-guests-err">
+            <span class="hint" id="f-guests-hint" data-default={`Dinner parties start at ${minGuests} guests.`}>Dinner parties start at {minGuests} guests.</span>
+            <span class="err" id="f-guests-err">Dinner parties start at {minGuests} guests.</span>
+          </div>
+        </div>
+      )}
+
+      {has('postpartum') && (
+        <div class="row cond" data-show="postpartum" hidden>
+          <div class="field">
+            <label for="f-due">Due date or baby’s birthday</label>
+            <input id="f-due" name="due_date" type="date" aria-describedby="f-due-hint">
+            <span class="hint" id="f-due-hint">Helps me plan when meals should start.</span>
+          </div>
+        </div>
+      )}
+
+      <div class="field">
+        <label for="f-msg">Tell me a little about your household, party, or event</label>
+        <textarea id="f-msg" name="message" maxlength="4000" aria-describedby="f-msg-hint" placeholder="Favorite foods, allergies or dietary needs, and what a little help in the kitchen would mean for you."></textarea>
+        <span class="hint" id="f-msg-hint">A few details help me start the conversation. Your draft is saved on this device until you send it.</span>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-ref">How did you hear about me? <span class="opt">(optional)</span></label>
+          <select id="f-ref" name="referral">
+            <option value="">Choose one</option>
+            {copy.referralOptions.map((o) => <option>{o}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div><button class="btn" type="submit"><span class="label">Send an inquiry</span></button></div>
+      <div class="form-status" role="status" aria-live="polite" hidden></div>
+      <p class="fine">By sending an inquiry, you’re asking Faske Foods to contact you about your request. See the <a href="/privacy/">privacy note</a>.</p>
+    </form>
+
+    <template id="inquiry-success">
+      <div class="thanks" tabindex="-1">
+        <!-- A plate of food drawn in charcoal: grainy, slightly rough lines to match the site's illustrations.
+             The rim and food draw themselves in, then steam rises and fades (still for reduced motion). -->
+        <svg class="plate" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
+          <defs>
+            <!-- Charcoal: wobble the line, soften it, then let paper grain eat into the edges (centres stay dense). -->
+            <filter id="charcoal" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="warp"/>
+              <feDisplacementMap in="SourceAlpha" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+              <feGaussianBlur in="rough" stdDeviation=".9" result="soft"/>
+              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="11" result="noise"/>
+              <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.5 0 0 0 -.75" result="grain"/>
+              <feComposite in="soft" in2="grain" operator="arithmetic" k1="0" k2="2.4" k3="-1.3" k4="-.15" result="mask"/>
+              <feFlood flood-color="#1c1c1c"/>
+              <feComposite in2="mask" operator="in"/>
+            </filter>
+            <filter id="smoke" x="-40%" y="-20%" width="180%" height="140%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="warp"/>
+              <feDisplacementMap in="SourceAlpha" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+              <feGaussianBlur in="rough" stdDeviation="1.1" result="soft"/>
+              <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="3" result="noise"/>
+              <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.5 0 0 0 -.75" result="grain"/>
+              <feComposite in="soft" in2="grain" operator="arithmetic" k1="0" k2="2.1" k3="-1.5" k4="-.2" result="mask"/>
+              <feFlood flood-color="#1c1c1c"/>
+              <feComposite in2="mask" operator="in"/>
+            </filter>
+            <filter id="smudge" x="-20%" y="-200%" width="140%" height="500%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="3.5" result="blur"/>
+              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2" result="noise"/>
+              <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.6 0 0 0 1.5" result="grain"/>
+              <feComposite in="blur" in2="grain" operator="in"/>
+            </filter>
+          </defs>
+          <ellipse class="shadow" cx="102" cy="148" rx="72" ry="6" fill="currentColor" fill-opacity=".2" filter="url(#smudge)"/>
+          <g class="steam" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" filter="url(#smoke)">
+            <path pathLength="1" d="M80 60c-8-10 8-18 0-28s6-16 2-26"/>
+            <path pathLength="1" d="M101 54c-8-10 8-18 0-28s6-16 2-26"/>
+            <path pathLength="1" d="M124 60c-8-10 8-18 0-28s6-16 2-26"/>
+          </g>
+          <g filter="url(#charcoal)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path class="draw" pathLength="1" stroke-width="6.5" d="M28 118C14 104 52 86 100 85c50-1 86 13 81 28-5 16-41 26-83 26-40 0-76-9-77-25 0-8 11-16 23-19"/>
+            <path class="draw" pathLength="1" stroke-width="4.5" d="M50 112c-2-11 24-17 51-17 29 0 51 6 50 16-1 9-23 14-51 14-20 0-38-3-44-8"/>
+            <path class="draw" pathLength="1" stroke-width="5" d="M58 146c22 6 64 6 86-1"/>
+            <g class="food">
+              <path stroke-width="4.5" d="M72 112c-3-13 13-23 28-23 16-1 30 9 28 22-12 5-42 5-56 1z"/>
+              <path stroke-width="2.4" stroke-opacity=".8" d="M110 109l9-9M116 110l8-8M104 109l10-10M122 106l4-4"/>
+              <path stroke-width="3" d="M100 90c2-10 8-18 16-24"/>
+              <path fill="currentColor" stroke-width="1.5" d="M108 76c-6-6-5-13 2-16 3 6 3 12-2 16zM114 70c5-7 12-7 15-4-4 6-10 7-15 4zM103 84c-7-2-10-7-8-11 6 2 9 6 8 11z"/>
+            </g>
+            <path class="hatch" stroke-width="2.6" stroke-opacity=".7" d="M148 127l9-7M138 131l9-7M128 134l8-6"/>
+          </g>
+        </svg>
+        <h3 class="h2" data-heading></h3>
+        <p class="lead" data-body></p>
+        {copy.nextSteps.length > 0 && (
+          <div class="next">
+            <h4 class="eyebrow">What happens next</h4>
+            <ol>{copy.nextSteps.map((s) => <li>{s}</li>)}</ol>
+          </div>
+        )}
+      </div>
+    </template>
+  </div>
+</section>

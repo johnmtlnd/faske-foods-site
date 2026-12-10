@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { getPage, getSite } from '../lib/content';
+import { md, plain } from '../lib/text';
+import { page as webPage, breadcrumbs, ids } from '../lib/schema';
+const site = await getSite();
+const p = await getPage('story');
+const title = p.seo.title ?? `Story | ${site.businessName}`;
+const desc = p.seo.description ?? plain(p.bio).slice(0, 160);
+const ext = /^https?:/.test(site.partiful);
+---
+<Base page="story" title={title} description={desc} keywords={p.seo.keywords}
+  schema={[webPage(site, 'ProfilePage', '/story/', title, desc, { mainEntity: { '@id': ids(site).person } }), breadcrumbs(site, [['Story', '/story/']])]}>
+  <section class="story-hero">
+    {p.portrait && <Image class="portrait" src={p.portrait.image} alt={p.portrait.alt} widths={[480, 720, 960]} sizes="(max-width: 1000px) 90vw, 480px" loading="eager" fetchpriority="high" />}
+    <div>
+      <h1 class="display">{p.hero?.heading}</h1>
+      <div class="bio" set:html={md(p.bio)} />
+      <img class="signature" data-sign src="/brand/signature.svg" alt={site.chefName.split(' ')[0]} width="180" height="69">
+    </div>
+  </section>
+
+  {p.table && ext && (
+    <section class="party" aria-labelledby="party-title">
+      <div class="party-card reveal">
+        <Image src={p.table.image} alt={p.table.alt} widths={[430, 860]} sizes="(max-width: 1000px) 90vw, 430px" loading="lazy" />
+        <div class="copy">
+          <h2 id="party-title" class="h1">{p.table.heading}</h2>
+          <p class="lead">{p.table.body}</p>
+          <a class="btn" href={site.partiful} target="_blank" rel="noopener">{p.table.button}<span class="sr-only"> (opens Partiful in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

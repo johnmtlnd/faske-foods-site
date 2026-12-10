@@ -1,0 +1,73 @@
+# Netlify builds this site from the GitHub repo on every push to main
+# (including every save Brandon makes in the /admin editor) and gives each pull request a preview URL.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild" # bundles netlify/lib/ (email templates + site content) into the form function
+
+# ---------- Security headers ----------
+# Netlify combines headers when several rules match a path, so this global rule holds only what every page,
+# including the /admin editor, should share. The full page policy (only this site's own scripts, styles, fonts
+# and images; no third parties or trackers) is a <meta> tag in src/layouts/Base.astro, and
+# scripts/postbuild.mjs fails the build if an inline <script> or <style> block would break it.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+    # allow-popups so the editor's GitHub sign-in popup can report back
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Cross-Origin-Resource-Policy = "same-origin"
+    X-Permitted-Cross-Domain-Policies = "none"
+
+# The editor needs to talk to GitHub (content), Netlify (sign-in) and open a sign-in popup.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' blob: https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com https://*.githubusercontent.com https://api.netlify.com https://unpkg.com https://cdn.jsdelivr.net; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self' blob:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+
+# Fingerprinted build assets never change: cache for a year.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/thanks/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# ---------- Redirects (old .html addresses from the first version of the site) ----------
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/story.html"
+  to = "/story/"
+  status = 301
+[[redirects]]
+  from = "/services.html"
+  to = "/services/"
+  status = 301
+[[redirects]]
+  from = "/gallery.html"
+  to = "/gallery/"
+  status = 301
+[[redirects]]
+  from = "/thanks.html"
+  to = "/thanks/"
+  status = 301

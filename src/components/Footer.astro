@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import postcards from '../assets/uploads/postcards.webp';
+import type { Site } from '../lib/content';
+interface Props { site: Site; preview?: boolean }
+const { site, preview = false } = Astro.props;
+const year = new Date().getFullYear();
+const ext = (u: string) => /^https?:\/\//.test(u);
+// Instagram and Substack show once their links are filled in under Settings.
+// The design preview shows them either way, so the layout can be reviewed before the links exist.
+const socials = ([['Instagram', site.instagram], ['Substack', site.substack]] as const).filter(([, u]) => ext(u) || preview);
+---
+<footer class="site-footer">
+  <div class="footer-card" data-dark>
+    <img class="wordmark" src="/brand/footer-wordmark.svg" alt={site.businessName} width="1072" height="100" loading="lazy">
+    <div class="footer-grid">
+      <nav class="ft-menu" aria-labelledby="ft-menu">
+        <h2 id="ft-menu">Menu</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/story/">Story</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/gallery/">Gallery</a></li>
+        </ul>
+      </nav>
+      <div class="ft-connect">
+        <h2 id="ft-connect">Connect</h2>
+        <ul aria-labelledby="ft-connect">
+          {socials.map(([name, url]) => ext(url)
+            ? <li><a href={url} rel="noopener me" target="_blank">{name}<span class="sr-only"> (opens in a new tab)</span></a></li>
+            : <li><a href="#" data-placeholder>{name}</a></li>)}
+          {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
+          <li><a href="/#inquire">Inquire</a></li>
+        </ul>
+      </div>
+      {ext(site.partiful) && (
+        <a class="postcard-peek" href={site.partiful} target="_blank" rel="noopener">
+          <Image src={postcards} alt="Join the Table: grab a seat at a weekly Faske Foods dinner (opens Partiful in a new tab)" widths={[400, 800]} sizes="(max-width: 900px) 330px, 560px" loading="lazy" />
+        </a>
+      )}
+      <p class="legal legal--copy">&copy; {year} {site.businessName}<br>{site.city}, New York</p>
+      <ul class="legal legal--links" aria-label="Legal"><li><a href="/privacy/">Privacy</a></li><li><a href="/accessibility/">Accessibility</a></li></ul>
+    </div>
+  </div>
+</footer>

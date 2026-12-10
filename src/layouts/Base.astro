@@ -1,0 +1,87 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/dm-sans/opsz.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSite, getServices } from '../lib/content';
+import { core } from '../lib/schema';
+
+interface Props {
+  page: string;
+  title: string;
+  description?: string;
+  keywords?: string[];
+  image?: string;
+  schema?: object[];
+  noindex?: boolean;
+  /** Pages whose first section is the dark green collage: header starts transparent over it. */
+  heroUnderHeader?: boolean;
+  /** That first section is dark, so the header starts in its light-on-dark colors (before any script runs). */
+  darkHero?: boolean;
+}
+const { page, title, description, keywords = [], image, schema = [], noindex = false, heroUnderHeader = false, darkHero = false } = Astro.props;
+const site = await getSite();
+const services = await getServices();
+const desc = description || site.defaultDescription;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(image ?? '/og-image.jpg', site.url).href;
+const kw = [...new Set([...keywords, ...site.keywords])].join(', ');
+const graph = { '@context': 'https://schema.org', '@graph': [...core(site, services, ogImage), ...schema] };
+// JSON-LD in a <script type="application/ld+json"> is data, not code; escape "<" so content can never close the tag.
+// PREVIEW=1 builds the commentable design preview (see scripts/make-preview.mjs): no page CSP (the host applies its own), forms don't send.
+const preview = import.meta.env.PREVIEW === '1' || process.env.PREVIEW === '1';
+const ld = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en-US" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {!preview && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'self'; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">}
+  <title>{title}</title>
+  {preview && <meta name="claude:search" content="Design preview of the Faske Foods website for a Brooklyn private chef: home, story, services and gallery pages with a photo collage hero, service cards and an inquiry form. Hunter green, ochre and muslin colors with hand-drawn illustrations. Forms are disabled in this preview.">}
+  <meta name="description" content={desc}>
+  <meta name="keywords" content={kw}>
+  <meta name="author" content={site.chefName}>
+  <meta name="robots" content={noindex || preview ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}>
+  <link rel="canonical" href={canonical}>
+  <meta name="geo.region" content={`${site.country}-${site.region}`}>
+  <meta name="geo.placename" content={`${site.city}, New York`}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={site.businessName}>
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={`${site.businessName}: ${site.city} private chef ${site.chefName}`}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={desc}>
+  <meta name="twitter:image" content={ogImage}>
+  <meta name="theme-color" content="#FFFAED">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt">
+  <script type="application/ld+json" set:html={ld} />
+</head>
+<body data-page={page} data-preview={preview ? '1' : undefined} class:list={{ 'hero-under-header': heroUnderHeader }}>
+  {preview && <p class="announce preview-note">Design preview. Forms show their thank-you screen but don’t send anything.</p>}
+  <Header page={page} site={site} services={services} dark={darkHero} />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <Footer site={site} preview={preview} />
+  <script>
+    import '../scripts/site.ts';
+  </script>
+</body>
+</html>

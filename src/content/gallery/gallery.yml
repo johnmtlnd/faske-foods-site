@@ -1,0 +1,66 @@
+seo:
+  title: Gallery | Dishes and Dinners by Brooklyn Private Chef Brandon Faske
+  description: Dishes, dinners, breads, and weekly meals cooked by Brooklyn private chef Brandon Faske of Faske Foods.
+  keywords:
+    - private chef food photos
+    - Brooklyn dinner party
+# The first photo shows large; wide photos look best there. Drag to reorder in the editor.
+photos:
+  - image: /src/assets/uploads/gallery-05.jpg
+    alt: A dinner table from above, with plates, glasses, and flowers
+  - image: /src/assets/uploads/gallery-29.jpg
+    alt: A pain au chocolat on a gingham plate
+  - image: /src/assets/uploads/gallery-01.jpg
+    alt: Braised chicken with pomegranate seeds and pistachios
+  - image: /src/assets/uploads/gallery-14.jpg
+    alt: A pile of whole and halved limes
+  - image: /src/assets/uploads/gallery-08.jpg
+    alt: Linguine with clams
+  - image: /src/assets/uploads/gallery-18.jpg
+    alt: Two sourdough loaves on a cooling rack
+  - image: /src/assets/uploads/gallery-09.jpg
+    alt: Roasted peppers with anchovies on a platter
+  - image: /src/assets/uploads/gallery-03.jpg
+    alt: A table set for dinner around a crumb-topped bake
+  - image: /src/assets/uploads/gallery-16.jpg
+    alt: A green salad with pickled onions
+  - image: /src/assets/uploads/gallery-22.jpg
+    alt: Sliced steak with crispy potato wedges
+  - image: /src/assets/uploads/gallery-06.jpg
+    alt: Dinner guests talking around a long table
+  - image: /src/assets/uploads/gallery-12.jpg
+    alt: Containers of salads, salmon, and roasted vegetables for the week
+  - image: /src/assets/uploads/gallery-27.jpg
+    alt: Brandon cooking alongside another cook in a farmhouse kitchen
+  - image: /src/assets/uploads/gallery-17.jpg
+    alt: Chicken with capers and roasted peppers
+  - image: /src/assets/uploads/gallery-04.jpg
+    alt: Rosemary focaccia with flaky salt
+  - image: /src/assets/uploads/gallery-15.jpg
+    alt: Seared fish over corn in broth
+  - image: /src/assets/uploads/gallery-26.jpg
+    alt: Roasted potatoes, arugula, and sliced steak on a shared table
+  - image: /src/assets/uploads/gallery-11.jpg
+    alt: Poached pear with ice cream on a patterned plate
+  - image: /src/assets/uploads/gallery-02.jpg
+    alt: Braised celery with toasted walnuts on an oval platter
+  - image: /src/assets/uploads/gallery-20.jpg
+    alt: Roast chicken with squash and greens in a blue bowl
+  - image: /src/assets/uploads/gallery-07.jpg
+    alt: Focaccia, olive oil, and a lattice-topped pie with handwritten labels
+  - image: /src/assets/uploads/gallery-23.jpg
+    alt: Green and yellow beans with tomatoes
+  - image: /src/assets/uploads/gallery-13.jpg
+    alt: Mise en place of herbs, cheese, eggplant, and pasta
+  - image: /src/assets/uploads/gallery-25.jpg
+    alt: White asparagus with chives on a floral platter
+  - image: /src/assets/uploads/gallery-19.jpg
+    alt: A braise on an oval platter beside a cookbook and flowers
+  - image: /src/assets/uploads/gallery-28.jpg
+    alt: An omelet with radish salad and toast
+  - image: /src/assets/uploads/gallery-10.jpg
+    alt: Conchas, Mexican sweet bread, on a counter
+  - image: /src/assets/uploads/gallery-24.jpg
+    alt: Shaved salad with breadcrumbs on an outdoor table
+  - image: /src/assets/uploads/gallery-21.jpg
+    alt: White bean stew with greens and toasted nuts

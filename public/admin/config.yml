@@ -1,0 +1,294 @@
+# Faske Foods editor. Brandon signs in at https://<your-domain>/admin with GitHub.
+# Every "Save" commits to the GitHub repo; Netlify rebuilds and the change is live in about a minute.
+# Field names here must match src/content.config.ts.
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/faske-foods-site # TODO: set to your GitHub "owner/repo"
+  branch: main
+  base_url: https://api.netlify.com # Netlify handles the GitHub sign-in (see README > Editor sign-in)
+  commit_messages:
+    create: 'Add {{collection}} “{{slug}}” (via editor)'
+    update: 'Update {{collection}} “{{slug}}” (via editor)'
+    delete: 'Remove {{collection}} “{{slug}}” (via editor)'
+    uploadMedia: 'Upload photo “{{path}}” (via editor)'
+    deleteMedia: 'Remove photo “{{path}}” (via editor)'
+
+site_url: https://faskefoods.com
+display_url: https://faskefoods.com
+logo_url: /favicon.svg
+app_title: Faske Foods Editor
+
+# All photos live in one library so any photo can be reused anywhere.
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400 # 25 MB, phone photos are fine
+      slugify_filename: true
+      transformations:
+        # Photos are resized and converted on upload so pages stay fast. The site makes smaller sizes automatically.
+        raster_image: { format: webp, quality: 85, width: 2400, height: 2400 }
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------------------------------------------------------- Pages
+  - name: pages
+    label: Pages
+    icon: description
+    description: The words and photos on each page.
+    files:
+      - name: home
+        label: Home page
+        file: src/content/pages/home.yml
+        preview_path: /
+        fields:
+          - &seo
+            name: seo
+            label: Search & sharing
+            widget: object
+            collapsed: true
+            hint: 'How this page shows up on Google, in AI answers and when shared. Titles under 60 characters and descriptions under 160 work best.'
+            fields:
+              - { name: title, label: Page title, widget: string, required: false }
+              - { name: description, label: Description, widget: text, required: false, maxlength: 170 }
+              - { name: keywords, label: Keywords, widget: list, required: false, hint: 'Phrases people might search, like “private chef Park Slope”. Press Enter after each.' }
+          - name: hero
+            label: Top photo collage
+            widget: object
+            fields:
+              - name: photos
+                label: Photos (3)
+                widget: list
+                min: 3
+                max: 3
+                hint: 'Three photos float over the big FASKE FOODS letters. Order matters: tall, wide, tall works best.'
+                fields:
+                  - &photo { name: image, label: Photo, widget: image }
+                  - &alt { name: alt, label: Describe the photo, widget: string, hint: 'For people using screen readers and for search. Say what’s in it, e.g. “Roast chicken with lemons on a blue platter”.' }
+          - name: intro
+            label: “Good food, for you” section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Text, widget: text }
+          - name: inquiry
+            label: Inquiry form
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Intro text, widget: text }
+              - { name: successHeading, label: “Thank you” heading, widget: string, hint: 'Shown after someone sends the form, after “Thanks, Name.”' }
+              - { name: successBody, label: “Thank you” text, widget: text }
+              - { name: nextSteps, label: What happens next, widget: list, hint: 'A short numbered list shown after sending. Also used in the confirmation email clients get.' }
+              - { name: referralOptions, label: “How did you hear about me?” choices, widget: list }
+
+      - name: story
+        label: Story page
+        file: src/content/pages/story.yml
+        preview_path: /story/
+        fields:
+          - *seo
+          - name: hero
+            label: Heading
+            widget: object
+            fields: [{ name: heading, label: Heading, widget: string }]
+          - name: portrait
+            label: Portrait
+            widget: object
+            fields: [*photo, *alt]
+          - name: bio
+            label: Your story
+            widget: markdown
+            buttons: [bold, italic, link]
+            editor_components: []
+            modes: [rich_text]
+            hint: 'Leave a blank line between paragraphs.'
+          - name: table
+            label: Join the Table dinners
+            widget: object
+            hint: 'The link for the button is set in Settings (Partiful link).'
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Text, widget: text }
+              - { name: button, label: Button text, widget: string }
+              - *photo
+              - *alt
+
+      - name: services
+        label: Services page
+        file: src/content/pages/services.yml
+        preview_path: /services/
+        hint: 'Each service has its own entry under “Services”.'
+        fields:
+          - *seo
+          - name: hero
+            label: Top of page
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: button, label: Button text, widget: string }
+          - name: banner
+            label: Photo banner
+            widget: object
+            fields:
+              - { name: text, label: Text over the photo, widget: string }
+              - *photo
+          - name: intro
+            label: Overview
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Text, widget: text }
+          - { name: faqHeading, label: Questions section heading, widget: string, required: false }
+
+      - name: gallery
+        label: Gallery
+        file: src/content/gallery/gallery.yml
+        preview_path: /gallery/
+        fields:
+          - *seo
+          - name: photos
+            label: Photos
+            widget: list
+            min: 1
+            hint: 'Drag to reorder. The first photo shows largest, so a wide photo looks best there. The layout arranges itself.'
+            summary: '{{fields.alt}}'
+            fields: [*photo, *alt]
+
+      - name: privacy
+        label: Privacy note
+        file: src/content/pages/privacy.yml
+        preview_path: /privacy/
+        fields: &simple
+          - *seo
+          - name: hero
+            label: Heading
+            widget: object
+            fields: [{ name: heading, label: Heading, widget: string }]
+          - name: body
+            label: Text
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, bulleted-list]
+            editor_components: []
+            modes: [rich_text]
+
+      - name: accessibility
+        label: Accessibility statement
+        file: src/content/pages/accessibility.yml
+        preview_path: /accessibility/
+        fields: *simple
+
+  # ---------------------------------------------------------------- Services
+  - name: services
+    label: Services
+    label_singular: Service
+    icon: restaurant
+    description: Each service gets a card on the Home page, a section on the Services page, and a choice in the inquiry form.
+    folder: src/content/services
+    extension: md
+    format: frontmatter
+    create: true
+    delete: false
+    identifier_field: title
+    slug: '{{title}}'
+    sortable_fields: [order, title]
+    summary: '{{order}}. {{title}}'
+    preview_path: /services/#{{slug}}
+    fields:
+      - { name: title, label: Service name, widget: string }
+      - { name: order, label: Order, widget: number, value_type: int, default: 10, hint: 'Lower numbers show first.' }
+      - { name: short, label: One-line summary, widget: string, hint: 'Shown in the overview list on the Services page.' }
+      - { name: card, label: Description, widget: text, hint: 'Shown on the Home page card and the Services page.' }
+      - { name: detail, label: Punchy tagline, widget: text, hint: 'The big text on the Services page, e.g. “Breakfast. Lunch. Dinner.”' }
+      - { name: photo, label: Card photo, widget: image }
+      - { name: photoAlt, label: Describe the card photo, widget: string }
+      - { name: illustration, label: Illustration (Services page), widget: image }
+      - { name: illustrationAlt, label: Describe the illustration, widget: string }
+      - { name: button, label: Button text, widget: string, default: Inquire }
+      - { name: minimumGuests, label: Minimum guests, widget: number, value_type: int, required: false, hint: 'Only for dinner parties. The form checks this.' }
+      - { name: draft, label: Hide from the site, widget: boolean, default: false }
+
+  # ---------------------------------------------------------------- FAQ
+  - name: faq
+    label: Questions & answers
+    label_singular: Question
+    icon: help
+    description: Shown on the Services page. Clear answers here help you show up in Google and AI assistants like ChatGPT.
+    folder: src/content/faq
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: question
+    slug: '{{question}}'
+    sortable_fields: [order, question]
+    summary: '{{order}}. {{question}}'
+    fields:
+      - { name: question, label: Question, widget: string, hint: 'Write it the way a client would ask it.' }
+      - { name: order, label: Order, widget: number, value_type: int, default: 10 }
+      - name: body
+        label: Answer
+        widget: markdown
+        buttons: [bold, italic, link, bulleted-list]
+        editor_components: []
+        modes: [rich_text]
+        hint: 'Two to four sentences. Lead with the direct answer.'
+      - { name: draft, label: Hide from the site, widget: boolean, default: false }
+
+  # ---------------------------------------------------------------- Testimonials
+  - name: testimonials
+    label: Kind words
+    label_singular: Testimonial
+    icon: format_quote
+    description: Client quotes. Nothing shows until you tick “Client said OK to publish”.
+    folder: src/content/testimonials
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: name
+    slug: '{{name}}'
+    summary: '{{name}}: {{quote | truncate(60)}}'
+    fields:
+      - { name: quote, label: Quote, widget: text }
+      - { name: name, label: Name, widget: string, hint: 'First name and last initial is plenty.' }
+      - { name: context, label: Context, widget: string, required: false, hint: 'e.g. “Weekly meal prep, Park Slope”' }
+      - { name: approved, label: Client said OK to publish, widget: boolean, default: false }
+      - { name: order, label: Order, widget: number, value_type: int, default: 10 }
+
+  # ---------------------------------------------------------------- Settings
+  - name: settings
+    label: Settings
+    icon: settings
+    files:
+      - name: site
+        label: Business details & links
+        file: src/content/settings/site.yml
+        fields:
+          - { name: businessName, label: Business name, widget: string }
+          - { name: chefName, label: Your name, widget: string }
+          - { name: jobTitle, label: Title, widget: string }
+          - { name: url, label: Website address, widget: string, hint: 'The live domain, starting with https://. Changing it affects search listings, so ask your developer first.' }
+          - { name: email, label: Public email, widget: string, required: false, hint: 'Optional. Shown in the footer and to search engines.' }
+          - { name: phone, label: Public phone, widget: string, required: false, hint: 'Optional. Only shown to search engines.' }
+          - { name: city, label: City, widget: string }
+          - { name: region, label: State, widget: string }
+          - { name: country, label: Country code, widget: hidden, default: US }
+          - { name: areaServed, label: Areas you serve, widget: list, hint: 'Neighborhoods or cities. Helps local search.' }
+          - { name: instagram, label: Instagram link, widget: string, required: false, hint: 'The full address, starting with https://. Leave blank to hide.' }
+          - { name: substack, label: Substack link, widget: string, required: false }
+          - { name: partiful, label: Join the Table (Partiful) link, widget: string, required: false }
+          - name: announcement
+            label: Announcement strip
+            widget: object
+            hint: 'A thin green bar at the very top of every page, for news like “Booking holiday parties now”.'
+            fields:
+              - { name: show, label: Show it, widget: boolean, default: false }
+              - { name: text, label: Text, widget: string }
+              - { name: link, label: Link (optional), widget: string, required: false, hint: 'e.g. /#inquire' }
+          - { name: defaultDescription, label: Business description, widget: text, maxlength: 170, hint: 'One or two sentences. Used by Google and AI assistants when a page has no description of its own.' }
+          - { name: keywords, label: Search keywords, widget: list, hint: 'Phrases clients search for. Used across every page.' }
+          - { name: knowsAbout, label: Specialties, widget: list, hint: 'What you’re known for, e.g. “Sourdough baking”. Helps AI assistants describe you.' }

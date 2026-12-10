@@ -1,0 +1,76 @@
+# Editing your website
+
+Hi Brandon. This is everything you need to keep the site fresh yourself. No code required.
+
+## Signing in
+
+1. Go to **yourdomain.com/admin** (bookmark it).
+2. Click **Sign in with GitHub** and approve the first time it asks.
+
+That's it. You'll see your pages, services, questions and photos down the left side.
+
+## Making a change
+
+1. Click what you want to change, for example **Pages > Home page**.
+2. Edit the text or swap a photo. A preview shows alongside.
+3. Click **Save**.
+
+Your change is live in about a minute. If you don't see it, refresh the page.
+
+Each Save publishes the whole site, so finish everything you want to change on a page, then save once.
+
+Every save is kept, so nothing is ever truly lost. If you change something by mistake, tell your developer and it can be rolled back.
+
+## What you can change
+
+| In the editor | What it controls |
+| --- | --- |
+| **Pages > Home page** | The three collage photos, the "Good food, for you" text, the inquiry form wording, and the "What happens next" steps people see after they send it. |
+| **Pages > Story page** | Your portrait, your story, and the Join the Table section. |
+| **Pages > Services page** | The headline, banner photo and overview text. |
+| **Pages > Gallery** | Add, remove and drag photos into order. The layout arranges itself. |
+| **Services** | Each service's name, description, photos and button. These also appear on the Home page and in the inquiry form. |
+| **Questions & answers** | The FAQ on the Services page. |
+| **Kind words** | Client testimonials. |
+| **Settings** | Your Instagram, Substack and Partiful links, the areas you serve, search keywords, and the announcement strip. |
+
+## Photos
+
+- Upload straight from your phone. Photos are resized automatically, so big files are fine.
+- **Always describe the photo** in the box underneath, like "Roast chicken with lemons on a blue platter". It helps people who use screen readers, and it helps Google show your food in image search.
+- Gallery: the first photo shows largest, so pick a wide one.
+
+## Testimonials
+
+When a client says something lovely, ask if you can share it. Add it under **Kind words** and only tick **Client said OK to publish** once they've agreed. Nothing appears on the site until that box is ticked. First name and last initial is plenty.
+
+## The announcement strip
+
+Got news? "Booking holiday parties now" or "New spring menus"? Go to **Settings**, open **Announcement strip**, tick **Show it**, write a line, and save. Untick it to hide it again.
+
+## Getting found on Google and AI assistants
+
+- **Questions & answers are your secret weapon.** When someone asks ChatGPT or Google "Is there a private chef in Brooklyn who does postpartum meals?", clear answers on your site are what gets quoted. Add questions clients actually ask you, answered in two to four sentences, leading with the direct answer.
+- Each page has a **Search & sharing** section with its title, description and keywords. Titles under 60 characters and descriptions under 160 work best.
+- Mention neighborhoods you love cooking in. Real place names help local search.
+
+## New inquiries
+
+Every inquiry arrives as its own email, from "Name via Faske Foods", so you can see who it is right in your inbox. Inside:
+
+- What they'd love, with the key facts up top: the party date and how far away it is, the number of guests, household size, due date, and neighborhood.
+- Their message, in their own words.
+- **Reply to [name]**: opens an email to them that's already drafted in your voice for that service. Change anything you like and send. Or just hit Reply on the email itself; it goes straight to them.
+- **Call** and **Text** buttons when they've left a phone number (tap them on your phone).
+- How they found you: their answer to "How did you hear about me?", plus where they came from (Instagram, Google, ChatGPT and so on), so you can see what's working.
+
+The person who wrote in also gets a warm email from you right away, saying their note arrived, with your "What happens next" steps. You can change those steps under **Pages > Home page**, in the inquiry form section.
+
+Every inquiry is also saved in your developer's Netlify dashboard, so nothing gets lost if an email goes astray.
+
+Tip: when you share your site, add a tag to the link so you know where people came from, for example
+`yourdomain.com/?utm_source=instagram` in your Instagram bio, or `?utm_source=partiful` on your Partiful page.
+
+## If something looks wrong
+
+Don't worry, you can't break anything permanently. Message your developer with what you changed and roughly when.

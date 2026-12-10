@@ -1,0 +1,42 @@
+# Runs on every push and pull request, including saves from the /admin editor.
+# A red X here means the change would break the site or an accessibility rule; Netlify still deploys
+# independently, so treat a failure on main as "fix soon".
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Type and content check
+        run: npx astro check
+      - name: Build (includes the CSP guard)
+        run: npm run build
+      - name: Install Chromium for tests
+        run: npx playwright-core install --with-deps chromium
+      - name: Accessibility (axe, WCAG 2.2 AA) and CSP test
+        run: npm run test:a11y
+        env:
+          CI: 'true'
+      - name: Dependency audit (runtime deps)
+        run: npm audit --omit=dev --audit-level=high

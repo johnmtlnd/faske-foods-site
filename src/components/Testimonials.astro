@@ -1,0 +1,19 @@
+---
+interface Props { items: { id: string; data: { quote: string; name: string; context?: string } }[] }
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="kind-words" aria-labelledby="kind-title">
+    <h2 id="kind-title" class="h1">Kind words</h2>
+    <ul>
+      {items.map((t) => (
+        <li>
+          <figure>
+            <blockquote><p>“{t.data.quote}”</p></blockquote>
+            <figcaption><strong>{t.data.name}</strong>{t.data.context && <span>{t.data.context}</span>}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

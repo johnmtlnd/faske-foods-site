@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { getServices } from '../lib/content';
+const services = await getServices();
+---
+<Base page="404" title="Page not found | Faske Foods" description="This page isn’t on the menu." noindex>
+  <section class="svc-hero notfound" style="padding-block:120px">
+    <p class="eyebrow">404</p>
+    <h1 class="display">This one’s not on the menu.</h1>
+    <p class="lead">The page you’re looking for has moved or never existed. Here’s what’s cooking instead:</p>
+    <ul class="pill-links">
+      <li><a href="/">Home</a></li>
+      {services.map((s) => <li><a href={`/services/#${s.id}`}>{s.data.title}</a></li>)}
+      <li><a href="/gallery/">Gallery</a></li>
+      <li><a href="/#inquire">Inquire</a></li>
+    </ul>
+  </section>
+</Base>

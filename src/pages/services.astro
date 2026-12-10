@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { getPage, getSite, getServices, getFaqs } from '../lib/content';
+import { page as webPage, breadcrumbs, faqPage } from '../lib/schema';
+const site = await getSite();
+const p = await getPage('services');
+const services = await getServices();
+const faqs = await getFaqs();
+const title = p.seo.title ?? `Services | ${site.businessName}`;
+const desc = p.seo.description ?? site.defaultDescription;
+---
+<Base page="services" title={title} description={desc} keywords={p.seo.keywords}
+  schema={[webPage(site, 'CollectionPage', '/services/', title, desc), breadcrumbs(site, [['Services', '/services/']]), faqPage(site, '/services/', faqs)]}>
+  <section class="svc-hero">
+    <h1 class="h1">{p.hero?.heading}</h1>
+    <a class="btn" href="#overview">{p.hero?.button ?? 'Explore my offerings'}</a>
+  </section>
+
+  {p.banner && (
+    <div class="wrap">
+      <div class="banner" data-dark>
+        <Image src={p.banner.image} alt="" widths={[640, 1248, 1800]} sizes="(max-width: 1440px) 90vw, 1248px" loading="eager" />
+        <p class="h1">{p.banner.text}</p>
+      </div>
+    </div>
+  )}
+
+  <section class="overview" id="overview" aria-labelledby="overview-title">
+    <div class="left">
+      <h2 id="overview-title" class="h2">{p.intro?.heading}</h2>
+      <p class="lead">{p.intro?.body}</p>
+    </div>
+    <ol>
+      {services.map((s, i) => (
+        <li><a href={`#${s.id}`}><span class="eyebrow">{String(i + 1).padStart(2, '0')}</span><h3>{s.data.title}</h3><p class="lead">{s.data.short}</p></a></li>
+      ))}
+    </ol>
+  </section>
+
+  {services.map((s, i) => {
+    const alt = i % 2 === 1;
+    return (
+      <section class:list={['svc', { 'svc--alt': alt }]} id={s.id} aria-labelledby={`${s.id}-title`}>
+        {!alt && <Image src={s.data.illustration} alt={s.data.illustrationAlt} widths={[480, 960]} sizes="(max-width: 900px) 90vw, 640px" loading="lazy" />}
+        <div class="copy reveal">
+          <h2 id={`${s.id}-title`} class="h2">{s.data.title}</h2>
+          <p class="lead">{s.data.detail}</p>
+          <p>{s.data.card}</p>
+          <a class="btn" href={`/#inquire-${s.id}`}>{s.data.button}</a>
+        </div>
+        {alt && <Image src={s.data.illustration} alt={s.data.illustrationAlt} widths={[480, 960]} sizes="(max-width: 900px) 90vw, 640px" loading="lazy" />}
+      </section>
+    );
+  })}
+
+  <Faq heading={p.faqHeading ?? 'Good questions'} faqs={faqs} />
+</Base>

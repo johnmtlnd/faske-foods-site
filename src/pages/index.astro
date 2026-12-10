@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import Testimonials from '../components/Testimonials.astro';
+import table from '../assets/uploads/table-illustration.webp';
+import street from '../assets/uploads/brandon-street.jpg';
+import { getPage, getServices, getTestimonials, getSite } from '../lib/content';
+import { pos } from '../lib/layout';
+import { page as webPage } from '../lib/schema';
+
+const site = await getSite();
+const home = await getPage('home');
+const services = await getServices();
+const testimonials = await getTestimonials();
+const photos = home.hero?.photos ?? [];
+// Collage slots for the three hero photos (desktop box, mobile box, parallax speed)
+const slots = [
+  { d: [2.57, 37.71, 19.03, 47.81], m: [6.15, 38.46, 35.9, 38.46], speed: 0.24, w: 700 },
+  { d: [63.82, 25.55, 18.13, 41.24], m: [57.95, 7.69, 35.9, 35], speed: 0.16, w: 800 },
+  { d: [41.81, 68, 19.31, 32], m: [48.72, 57.69, 38.46, 27.31], speed: 0.3, w: 700 },
+] as const;
+const desc = home.seo.description ?? site.defaultDescription;
+---
+<Base page="home" heroUnderHeader darkHero title={home.seo.title ?? site.businessName} description={desc} keywords={home.seo.keywords}
+  schema={[webPage(site, 'WebPage', '/', home.seo.title ?? site.businessName, desc)]}>
+  <section class="hero" data-dark aria-labelledby="hero-title">
+    <h1 id="hero-title" class="sr-only">{site.businessName}: {site.city} private chef {site.chefName}</h1>
+    <div class="comp">
+      {photos.slice(0, 3).map((p, i) => (
+        <Image class="photo" src={p.image} alt={p.alt} widths={[400, slots[i].w, slots[i].w * 1.5]} sizes="(max-width: 800px) 40vw, 20vw"
+          loading="eager" fetchpriority={i === 1 ? 'high' : 'auto'} data-speed={slots[i].speed}
+          style={pos(slots[i].d as any, slots[i].m as any)} />
+      ))}
+      <img src="/brand/faske-letters.svg" alt="" data-speed="0.08" width="1091" height="211" style={pos([12.08, 20.68, 75.76], [6.15, 23.08, 87.69])}>
+      <img src="/brand/foods-letters.svg" alt="" data-speed="0.03" width="1091" height="198" style={pos([12.08, 78.71, 75.76], [6.15, 76.92, 87.69])}>
+    </div>
+  </section>
+
+  {home.intro && (
+    <section class="goodfood reveal" aria-labelledby="goodfood-title">
+      <Image class="illo" src={table} alt="" width={646} />
+      <h2 id="goodfood-title" class="display">{home.intro.heading}</h2>
+      <p class="lead">{home.intro.body}</p>
+    </section>
+  )}
+
+  <section class="handle" aria-labelledby="handle-title">
+    <h2 id="handle-title" class="display h-mobile">I’ll handle the cooking.</h2>
+    <div class="comp">
+      <Image class="photo" src={street} alt="Brandon walking home from the market with groceries" widths={[480, 900]} sizes="(max-width: 800px) 75vw, 30vw" loading="lazy" style={pos([35.28, 9.73, 29.44, 75.73], [13.45, 3.49, 73.1, 93.02], '--r:48px')} />
+      <span class="part l" aria-hidden="true">I’ll handle</span>
+      <span class="part r" aria-hidden="true">the cooking.</span>
+      <img src="/brand/diamond-sand.svg" alt="" width="189" height="189" loading="lazy" style={pos([58.68, 15.88, 13.13], [69, 4.65, 30.4])}>
+      <img src="/brand/diamond-hunter.svg" alt="" width="189" height="189" loading="lazy" style={pos([58.68, 54.92, 13.13], [69, 51.16, 30.4])}>
+      <img src="/brand/diamond-turq.svg" alt="" width="189" height="189" loading="lazy" style={pos([58.68, 69.24, 13.13], [69, 69.77, 30.4])}>
+      <img src="/brand/diamond-ochre.svg" alt="" width="190" height="190" loading="lazy" style={pos([28.47, 55.59, 13.19], [0, 58.14, 30.4])}>
+      <img class="badge spin" src="/brand/badge.svg" alt={`${site.city}, New York`} width="244" height="244" loading="lazy" style={pos([25.69, 21.14, 16.94], [0, 2.33, 39.2])}>
+    </div>
+  </section>
+
+  <section class="cards" aria-labelledby="cards-title">
+    <h2 id="cards-title" class="sr-only">Ways to work together</h2>
+    {services.map((s) => (
+      <article class="card reveal">
+        <Image src={s.data.photo} alt={s.data.photoAlt} widths={[400, 700]} sizes="(max-width: 1100px) 90vw, 341px" loading="lazy" />
+        <div class="body">
+          <h3>{s.data.title}</h3>
+          <p>{s.data.card}</p>
+          <a class="btn btn--light" href={`#inquire-${s.id}`} data-service={s.id}>Inquire<span class="sr-only"> about {s.data.title}</span></a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <Testimonials items={testimonials} />
+
+  {home.inquiry && <InquiryForm copy={home.inquiry} services={services} />}
+</Base>
