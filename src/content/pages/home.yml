@@ -6,7 +6,6 @@ seo:
     - personal chef Brooklyn
     - in-home chef NYC
 hero:
-  # Three photos float over the big FASKE FOODS letters. Tall, tall-ish and wide shapes work best, in that order.
   photos:
     - image: /src/assets/uploads/hero-flowers.jpg
       alt: A market bag overflowing with flowers and greens
@@ -29,8 +28,7 @@ inquiry:
   referralOptions:
     - A friend or past client
     - Instagram
-    - A Join the Table dinner
+    - A Closer dinner
     - Google or another search engine
-    - An AI assistant (ChatGPT, Claude, Perplexity…)
     - Substack
     - Somewhere else
