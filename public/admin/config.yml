@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/faske-foods-site # TODO: set to your GitHub "owner/repo"
+  repo: johnmtlnd/faske-foods-site
   branch: main
   base_url: https://api.netlify.com # Netlify handles the GitHub sign-in (see README > Editor sign-in)
   commit_messages:

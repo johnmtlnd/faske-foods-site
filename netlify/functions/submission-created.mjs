@@ -24,8 +24,14 @@ import { createHmac } from 'node:crypto';
 import { normalize, inquiryEmail, replyEmail, sender, EMAIL } from '../lib/inquiry.mjs';
 import site from '../lib/site-content.json' with { type: 'json' };
 
-const send = (env, key, message) =>
-  fetch('https://api.resend.com/emails', {
+// Netlify values pasted with their quotes ("Faske Foods <hello@…>") still work.
+const clean = (v) => String(v ?? '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
+const KEYS = ['RESEND_API_KEY', 'FROM_EMAIL', 'NOTIFY_EMAIL', 'REPLY_TO', 'LEAD_WEBHOOK_URL', 'LEAD_WEBHOOK_SECRET', 'URL'];
+// Resend's error messages can name addresses; keep them out of the logs.
+const redact = (s) => String(s).replace(/[^\s"'<>(),:;]+@[^\s"'<>(),:;]+/g, '[email]').slice(0, 300);
+
+const send = async (env, key, message) => {
+  const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${env.RESEND_API_KEY}`,
@@ -34,7 +40,12 @@ const send = (env, key, message) =>
     },
     body: JSON.stringify(message),
     signal: AbortSignal.timeout(8000),
-  }).then((r) => { if (!r.ok) throw new Error(`resend ${r.status}`); });
+  });
+  if (!r.ok) {
+    const detail = await r.json().then((j) => j.message || j.name, () => '');
+    throw new Error(`Resend said ${r.status}${detail ? `: ${redact(detail)}` : ''}`);
+  }
+};
 
 export const handler = async (event) => {
   let payload;
@@ -49,52 +60,56 @@ export const handler = async (event) => {
   if (payload.data['bot-field']) return { statusCode: 200, body: 'spam' };
 
   const lead = normalize(form, payload.data, payload.created_at, site);
-  const env = process.env;
+  const env = Object.fromEntries(KEYS.map((k) => [k, clean(process.env[k])]));
   const base = (env.URL || site.url).replace(/\/$/, '');
   const id = payload.id ? String(payload.id) : '';
-  const tasks = [];
+  const tasks = []; // [label, promise]
+  const notes = []; // what happened, for Netlify > Logs > Functions (no personal data)
 
-  if (env.RESEND_API_KEY && env.FROM_EMAIL) {
-    const to = String(env.NOTIFY_EMAIL || '').split(',').map((s) => s.trim()).filter((s) => EMAIL.test(s));
+  if (!env.RESEND_API_KEY || !env.FROM_EMAIL) {
+    notes.push('emails off: set RESEND_API_KEY and FROM_EMAIL, then redeploy');
+  } else {
+    const to = env.NOTIFY_EMAIL.split(',').map((s) => s.trim()).filter((s) => EMAIL.test(s));
     // faskefoods.com has no mailboxes, so a client's reply to the auto-reply goes to Brandon's inbox, not FROM_EMAIL.
     const replyTo = env.REPLY_TO || to[0] || env.FROM_EMAIL;
     if (to.length) {
       const m = inquiryEmail(lead, site, { base });
-      tasks.push(
-        send(env, id && `${id}-notify`, {
-          from: sender(env.FROM_EMAIL, `${lead.name || 'New inquiry'} via ${site.businessName}`),
-          to,
-          ...(EMAIL.test(lead.email) && { reply_to: lead.email }), // Brandon hits Reply, it goes to the client
-          ...m,
-        }).catch((e) => { throw new Error(`notify: ${e.message}`); }),
-      );
+      tasks.push(['Brandon email', send(env, id && `${id}-notify`, {
+        from: sender(env.FROM_EMAIL, `${lead.name || 'New inquiry'} via ${site.businessName}`),
+        to,
+        ...(EMAIL.test(lead.email) && { reply_to: lead.email }), // Brandon hits Reply, it goes to the client
+        ...m,
+      })]);
+    } else {
+      notes.push('Brandon email skipped: NOTIFY_EMAIL is missing or not an email address');
     }
-    const verifiedDomain = !/@resend\.dev\s*>?\s*$/i.test(env.FROM_EMAIL);
-    if (verifiedDomain && EMAIL.test(lead.email)) {
+    const testSender = /@resend\.dev\s*>?$/i.test(env.FROM_EMAIL);
+    if (testSender) {
+      notes.push('auto-reply skipped: FROM_EMAIL uses resend.dev (verify the domain in Resend, then use it)');
+    } else if (!EMAIL.test(lead.email)) {
+      notes.push('auto-reply skipped: no valid client email');
+    } else {
       const m = replyEmail(lead, site, { base });
-      tasks.push(
-        send(env, id && `${id}-reply`, {
-          from: sender(env.FROM_EMAIL, `${site.chefName.split(' ')[0]} at ${site.businessName}`),
-          to: [lead.email],
-          reply_to: replyTo,
-          ...m,
-        }).catch((e) => { throw new Error(`auto-reply: ${e.message}`); }),
-      );
+      tasks.push(['auto-reply', send(env, id && `${id}-reply`, {
+        from: sender(env.FROM_EMAIL, `${site.chefName.split(' ')[0]} at ${site.businessName}`),
+        to: [lead.email],
+        reply_to: replyTo,
+        ...m,
+      })]);
     }
   }
 
-  if (env.LEAD_WEBHOOK_URL?.startsWith('https://')) {
+  if (env.LEAD_WEBHOOK_URL.startsWith('https://')) {
     const body = JSON.stringify(lead);
     const headers = { 'Content-Type': 'application/json' };
     if (env.LEAD_WEBHOOK_SECRET) headers['X-Faske-Signature'] = createHmac('sha256', env.LEAD_WEBHOOK_SECRET).update(body).digest('hex');
-    tasks.push(
-      fetch(env.LEAD_WEBHOOK_URL, { method: 'POST', headers, body, signal: AbortSignal.timeout(8000) })
-        .then((r) => { if (!r.ok) throw new Error(`webhook ${r.status}`); }),
-    );
+    tasks.push(['webhook', fetch(env.LEAD_WEBHOOK_URL, { method: 'POST', headers, body, signal: AbortSignal.timeout(8000) })
+      .then((r) => { if (!r.ok) throw new Error(`webhook answered ${r.status}`); })]);
   }
 
-  const results = await Promise.allSettled(tasks);
-  // Log failures without personal data; the submission itself is always safe in Netlify Forms.
-  results.filter((r) => r.status === 'rejected').forEach((r) => console.error('submission-created:', r.reason?.message));
+  const results = await Promise.allSettled(tasks.map(([, p]) => p));
+  const done = results.map((r, i) => `${tasks[i][0]} ${r.status === 'fulfilled' ? 'sent' : `failed (${r.reason?.message})`}`);
+  // One line per inquiry in Netlify > Logs > Functions. The submission itself is always safe in Netlify Forms.
+  (results.some((r) => r.status === 'rejected') ? console.error : console.log)(`submission-created: ${[...done, ...notes].join('; ')}`);
   return { statusCode: 200, body: 'ok' };
 };
