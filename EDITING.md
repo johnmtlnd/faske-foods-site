@@ -64,6 +64,13 @@ Every inquiry arrives as its own email, from "Name via Faske Foods", so you can 
 - **Call** and **Text** buttons when they've left a phone number (tap them on your phone).
 - How they found you: their answer to "How did you hear about me?", plus where they came from (Instagram, Google, ChatGPT and so on), so you can see what's working.
 
+**One-time Gmail setup** (on a computer, takes a minute) so inquiries never land in spam and are easy to find:
+
+1. In Gmail's search box, type `from:hello@faskefoods.com`, then click the sliders icon at the right end of the box.
+2. Click **Create filter**.
+3. Tick **Never send it to Spam**, **Star it**, and **Apply the label**, choosing **New label** and naming it "Inquiries".
+4. Click **Create filter**.
+
 The person who wrote in also gets a warm email from you right away, saying their note arrived, with your "What happens next" steps. You can change those steps under **Pages > Home page**, in the inquiry form section.
 
 Every inquiry is also saved in your developer's Netlify dashboard, so nothing gets lost if an email goes astray.

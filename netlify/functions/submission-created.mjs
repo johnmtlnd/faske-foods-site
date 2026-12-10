@@ -11,7 +11,7 @@
  *        NOTIFY_EMAIL     where inquiries go, e.g. Brandon's inbox (several: separate with commas)
  *   2. A warm auto-reply to the client, so they know their note arrived. Sent when FROM_EMAIL is on a verified
  *      domain (not resend.dev).
- *        REPLY_TO         optional, where client replies go (defaults to FROM_EMAIL)
+ *        REPLY_TO         optional, where client replies go (defaults to the first NOTIFY_EMAIL, then FROM_EMAIL)
  *   3. A copy of the lead sent to a CRM, spreadsheet or automation tool (HubSpot, Airtable, Google Sheets,
  *      Notion, Zapier, Make…) as JSON.
  *        LEAD_WEBHOOK_URL     the tool's incoming-webhook URL
@@ -56,6 +56,8 @@ export const handler = async (event) => {
 
   if (env.RESEND_API_KEY && env.FROM_EMAIL) {
     const to = String(env.NOTIFY_EMAIL || '').split(',').map((s) => s.trim()).filter((s) => EMAIL.test(s));
+    // faskefoods.com has no mailboxes, so a client's reply to the auto-reply goes to Brandon's inbox, not FROM_EMAIL.
+    const replyTo = env.REPLY_TO || to[0] || env.FROM_EMAIL;
     if (to.length) {
       const m = inquiryEmail(lead, site, { base });
       tasks.push(
@@ -74,7 +76,7 @@ export const handler = async (event) => {
         send(env, id && `${id}-reply`, {
           from: sender(env.FROM_EMAIL, `${site.chefName.split(' ')[0]} at ${site.businessName}`),
           to: [lead.email],
-          reply_to: env.REPLY_TO || env.FROM_EMAIL,
+          reply_to: replyTo,
           ...m,
         }).catch((e) => { throw new Error(`auto-reply: ${e.message}`); }),
       );
