@@ -5,7 +5,7 @@
 #  - or by hand: Actions > Publish > Run workflow.
 # Setup: Netlify > Project configuration > Build & deploy > Build hooks > Add build hook (branch: main),
 # then GitHub > Settings > Secrets and variables > Actions > New repository secret NETLIFY_BUILD_HOOK = that URL.
-# Once the custom domain is live, optionally add a repository variable SITE_URL (e.g. https://faskefoods.com).
+# If the site ever moves to another domain, set a repository variable SITE_URL to it.
 name: Publish
 
 on:
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://faskefoods.netlify.app' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://faskefoods.com' }}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -50,7 +50,16 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
-# ---------- Redirects (old .html addresses from the first version of the site) ----------
+# ---------- Redirects ----------
+# The Netlify address sends visitors (and anyone with an old link) to the real domain. Deploy previews use
+# other netlify.app addresses, so they're unaffected.
+[[redirects]]
+  from = "https://faskefoods.netlify.app/*"
+  to = "https://faskefoods.com/:splat"
+  status = 301
+  force = true
+
+# Old .html addresses from the first version of the site
 [[redirects]]
   from = "/index.html"
   to = "/"
