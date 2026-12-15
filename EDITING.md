@@ -25,7 +25,7 @@ Every save is kept, so nothing is ever truly lost. If you change something by mi
 
 | In the editor | What it controls |
 | --- | --- |
-| **Pages > Home page** | The three collage photos, the "Good food, for you" text, the inquiry form wording, and the "What happens next" steps people see after they send it. |
+| **Pages > Home page** | The top collage photos (three or four), the "Good food, for you" text, the inquiry form wording, and the "What happens next" steps people see after they send it. |
 | **Pages > Story page** | Your portrait, your story, and the Join the Table section. |
 | **Pages > Services page** | The headline, banner photo and overview text. |
 | **Pages > Gallery** | Add, remove and drag photos into order. The layout arranges itself. |

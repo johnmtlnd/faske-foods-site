@@ -14,11 +14,12 @@ const home = await getPage('home');
 const services = await getServices();
 const testimonials = await getTestimonials();
 const photos = home.hero?.photos ?? [];
-// Collage slots for the three hero photos (desktop box, mobile box, parallax speed)
+// Collage slots for the hero photos, in list order (desktop box, mobile box, parallax speed)
 const slots = [
   { d: [2.57, 37.71, 19.03, 47.81], m: [6.15, 38.46, 35.9, 38.46], speed: 0.24, w: 700 },
   { d: [63.82, 25.55, 18.13, 41.24], m: [57.95, 7.69, 35.9, 35], speed: 0.16, w: 800 },
   { d: [41.81, 68, 19.31, 32], m: [48.72, 57.69, 38.46, 27.31], speed: 0.3, w: 700 },
+  { d: [24.5, 13, 15, 35], m: [12, 8, 33, 22], speed: 0.2, w: 600 },
 ] as const;
 const desc = home.seo.description ?? site.defaultDescription;
 ---
@@ -27,7 +28,7 @@ const desc = home.seo.description ?? site.defaultDescription;
   <section class="hero" data-dark aria-labelledby="hero-title">
     <h1 id="hero-title" class="sr-only">{site.businessName}: {site.city} private chef {site.chefName}</h1>
     <div class="comp">
-      {photos.slice(0, 3).map((p, i) => (
+      {photos.slice(0, slots.length).map((p, i) => (
         <Image class="photo" src={p.image} alt={p.alt} widths={[400, slots[i].w, slots[i].w * 1.5]} sizes="(max-width: 800px) 40vw, 20vw"
           loading="eager" fetchpriority={i === 1 ? 'high' : 'auto'} data-speed={slots[i].speed}
           style={pos(slots[i].d as any, slots[i].m as any)} />

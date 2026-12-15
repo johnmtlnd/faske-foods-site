@@ -62,11 +62,11 @@ collections:
             widget: object
             fields:
               - name: photos
-                label: Photos (3)
+                label: Photos (3 or 4)
                 widget: list
                 min: 3
-                max: 3
-                hint: 'Three photos float over the big FASKE FOODS letters. Order matters: tall, wide, tall works best.'
+                max: 4
+                hint: 'Up to four photos float over the big FASKE FOODS letters. Order matters: the 3rd spot is nearly square, so a wide photo works best there; the others are tall.'
                 fields:
                   - &photo { name: image, label: Photo, widget: image }
                   - &alt { name: alt, label: Describe the photo, widget: string, hint: 'For people using screen readers and for search. Say what’s in it, e.g. “Roast chicken with lemons on a blue platter”.' }

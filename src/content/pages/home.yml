@@ -6,6 +6,10 @@ seo:
     - personal chef Brooklyn
     - in-home chef NYC
 hero:
+<<<<<<< Updated upstream
+=======
+  # Up to four photos float over the big FASKE FOODS letters. Spot 3 is nearly square; the others are tall.
+>>>>>>> Stashed changes
   photos:
     - image: /src/assets/uploads/hero-flowers.jpg
       alt: A market bag overflowing with flowers and greens
@@ -13,6 +17,8 @@ hero:
       alt: Brandon Faske smiling in his kitchen
     - image: /src/assets/uploads/hero-peppers.jpg
       alt: Fresh peppers in a market basket
+    - image: /src/assets/uploads/gallery-08.jpg
+      alt: Linguine with clams in a red-rimmed bowl
 intro:
   heading: Good food, for you
   body: Faske Foods brings locally-sourced, seasonally-inspired meals from your kitchen to your table. Whether you need help preparing meals for the week, nourishing postpartum meals for a new family, or a feast for your holiday party or Friendsgiving, Faske Foods takes care of the cooking, because life is busy, and you deserve it.
