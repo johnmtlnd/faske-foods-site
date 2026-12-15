@@ -4,7 +4,6 @@ seo:
   keywords:
     - private chef food photos
     - Brooklyn dinner party
-# The first photo shows large; wide photos look best there. Drag to reorder in the editor.
 photos:
   - image: /src/assets/uploads/gallery-05.jpg
     alt: A dinner table from above, with plates, glasses, and flowers
@@ -20,6 +19,8 @@ photos:
     alt: Two sourdough loaves on a cooling rack
   - image: /src/assets/uploads/gallery-09.jpg
     alt: Roasted peppers with anchovies on a platter
+  - image: /src/assets/uploads/chatgpt-image-dec-15-2026-09_00_27-am.webp
+    alt: Shrimp + Pomelo Salad
   - image: /src/assets/uploads/gallery-03.jpg
     alt: A table set for dinner around a crumb-topped bake
   - image: /src/assets/uploads/gallery-16.jpg
@@ -64,3 +65,5 @@ photos:
     alt: Shaved salad with breadcrumbs on an outdoor table
   - image: /src/assets/uploads/gallery-21.jpg
     alt: White bean stew with greens and toasted nuts
+  - image: /src/assets/uploads/chatgpt-image-dec-15-2026-09_00_29-am.webp
+    alt: Meal Prep 12/14
