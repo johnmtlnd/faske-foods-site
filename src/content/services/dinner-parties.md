@@ -6,8 +6,9 @@ card: Having friends over for dinner? Hosting a bachelorette? Celebrating a birt
 detail: Dinner parties. Birthdays. Holiday parties and Friendsgivings. Special occasions. Just because it’s nice to have a private chef. Let’s discuss.
 photo: /src/assets/uploads/service-dinner-parties.jpg
 photoAlt: A dinner table spread with shared plates, wine, and flowers
-illustration: /src/assets/uploads/illo-dinner-parties.webp
-illustrationAlt: Illustration of Brandon serving a platter to guests at a dinner party
+illustration: /src/assets/uploads/set.webp
+illustrationAlt: Illustration of Brandon setting the table for a dinner party
 button: Inquire about dinner parties
 minimumGuests: 6
+draft: false
 ---
