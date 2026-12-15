@@ -6,7 +6,7 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24" # keep in step with .nvmrc (CI) and the Mac it is developed on
 
 [functions]
   directory = "netlify/functions"

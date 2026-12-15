@@ -15,7 +15,7 @@ Brandon's how-to guide is [EDITING.md](EDITING.md).
 
 ## Local development
 
-Needs Node 22+.
+Needs Node 24 (the version in `.nvmrc`, which CI and Netlify also use; older npm versions reject the lock file).
 
 ```bash
 npm install

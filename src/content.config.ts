@@ -7,11 +7,22 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+/**
+ * When someone empties an optional field, the editor can save '' or null instead of leaving it out.
+ * Treat both as "not set", so the page's fallback (default title, default heading, no minimum) applies
+ * and the build never fails on an empty field.
+ */
+const unset = (v: unknown) => (v === '' || v === null ? undefined : v);
+const opt = <T extends z.ZodType>(schema: T) => z.preprocess(unset, schema.optional()).optional();
+const text = z.preprocess(unset, z.string().default(''));
+const order = z.preprocess(unset, z.number().default(10));
+const list = z.preprocess(unset, z.array(z.string()).default([]));
+
 const seo = z
   .object({
-    title: z.string().optional(),
-    description: z.string().max(170).optional(),
-    keywords: z.array(z.string()).default([]),
+    title: opt(z.string()),
+    description: opt(z.string().max(170)),
+    keywords: list,
   })
   .default({ keywords: [] });
 
@@ -22,21 +33,21 @@ const settings = defineCollection({
     chefName: z.string(),
     jobTitle: z.string(),
     url: z.url(),
-    email: z.string().optional().default(''),
-    phone: z.string().optional().default(''),
+    email: text,
+    phone: text,
     city: z.string(),
     region: z.string(),
     country: z.string().default('US'),
     areaServed: z.array(z.string()).min(1),
-    instagram: z.string().optional().default(''),
-    substack: z.string().optional().default(''),
-    partiful: z.string().optional().default(''),
+    instagram: text,
+    substack: text,
+    partiful: text,
     announcement: z
-      .object({ show: z.boolean().default(false), text: z.string().default(''), link: z.string().optional().default('') })
+      .object({ show: z.boolean().default(false), text, link: text })
       .default({ show: false, text: '', link: '' }),
     defaultDescription: z.string().max(170),
-    keywords: z.array(z.string()).default([]),
-    knowsAbout: z.array(z.string()).default([]),
+    keywords: list,
+    knowsAbout: list,
   }),
 });
 
@@ -47,15 +58,15 @@ const pages = defineCollection({
       seo,
       hero: z
         .object({
-          heading: z.string().optional(),
-          button: z.string().optional(),
+          heading: opt(z.string()),
+          button: opt(z.string()),
           photos: z.array(z.object({ image: image(), alt: z.string().min(3) })).optional(),
         })
         .optional(),
       intro: z.object({ heading: z.string(), body: z.string() }).optional(),
       banner: z.object({ text: z.string(), image: image() }).optional(),
       portrait: z.object({ image: image(), alt: z.string().min(3) }).optional(),
-      bio: z.string().optional(),
+      bio: opt(z.string()),
       table: z
         .object({ heading: z.string(), body: z.string(), button: z.string(), image: image(), alt: z.string() })
         .optional(),
@@ -65,13 +76,13 @@ const pages = defineCollection({
           body: z.string(),
           successHeading: z.string(),
           successBody: z.string(),
-          nextSteps: z.array(z.string()).default([]),
-          referralOptions: z.array(z.string()).default([]),
+          nextSteps: list,
+          referralOptions: list,
         })
         .optional(),
-      faqHeading: z.string().optional(),
+      faqHeading: opt(z.string()),
       /** Simple text pages (privacy, accessibility): Markdown body. */
-      body: z.string().optional(),
+      body: opt(z.string()),
     }),
 });
 
@@ -80,7 +91,7 @@ const services = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      order: z.number().default(10),
+      order,
       short: z.string(),
       card: z.string(),
       detail: z.string(),
@@ -89,7 +100,7 @@ const services = defineCollection({
       illustration: image(),
       illustrationAlt: z.string().min(3),
       button: z.string(),
-      minimumGuests: z.number().optional(),
+      minimumGuests: opt(z.number()),
       draft: z.boolean().default(false),
     }),
 });
@@ -105,7 +116,7 @@ const gallery = defineCollection({
 
 const faq = defineCollection({
   loader: glob({ pattern: '*.md', base: 'src/content/faq' }),
-  schema: z.object({ question: z.string(), order: z.number().default(10), draft: z.boolean().default(false) }),
+  schema: z.object({ question: z.string(), order, draft: z.boolean().default(false) }),
 });
 
 const testimonials = defineCollection({
@@ -113,10 +124,10 @@ const testimonials = defineCollection({
   schema: z.object({
     quote: z.string(),
     name: z.string(),
-    context: z.string().optional(),
+    context: opt(z.string()),
     // Nothing shows on the site until Brandon has the client's OK and ticks this.
     approved: z.boolean().default(false),
-    order: z.number().default(10),
+    order,
   }),
 });
 
