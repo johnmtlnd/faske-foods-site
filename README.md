@@ -1,6 +1,6 @@
 # Faske Foods website
 
-Website for Faske Foods, Brooklyn private chef Brandon Faske. Brandon edits text, photos, services, FAQs and testimonials in a browser editor at `/admin`. Every save commits to this GitHub repo, and Netlify rebuilds the live site in about a minute.
+Website for Faske Foods, Brooklyn private chef Brandon Faske. Brandon edits text, photos, services, FAQs and testimonials in a browser editor at `/admin`. Every save commits to this GitHub repo; his **Publish Changes** button (or a nightly run) checks the site and has Netlify rebuild it, so a batch of edits costs one build.
 
 | Piece | What it does |
 | --- | --- |
@@ -39,6 +39,7 @@ To edit content locally with the real editor, run `npm run dev`, open http://loc
 5. **Editor sign-in** (lets Brandon log in with GitHub):
    - On GitHub: Settings > Developer settings > OAuth Apps > New OAuth App. Homepage URL: the site URL. Authorization callback URL: `https://api.netlify.com/auth/done`.
    - On Netlify: Project configuration > Access & security > OAuth > Install provider > GitHub, paste the client ID and secret.
+   - **Publish button**: editor saves are tagged `[skip ci]` (`skip_ci` in `public/admin/config.yml`) so they don't each cost a build. Netlify > Project configuration > Build & deploy > Build hooks > Add build hook (branch `main`), then GitHub > Settings > Secrets and variables > Actions > New repository secret `NETLIFY_BUILD_HOOK` with that URL. Publish Changes in the editor and a nightly safety net run `.github/workflows/publish.yml`, which checks and builds first and only then calls the hook. Deletions in the editor still deploy at once. After the domain switch, add a repository variable `SITE_URL` (e.g. `https://faskefoods.com`).
    - Invite Brandon's GitHub account as a collaborator on the repo (Settings > Collaborators, "Write" role).
 6. **Domain**: Netlify > Domain management. Then update **Settings > Website address** in the editor (or `url` in `src/content/settings/site.yml`) and `site_url`/`display_url` in `public/admin/config.yml`.
 7. **Content Brandon should confirm**: the FAQ answers (written from the existing site copy; there's no pricing on purpose), the service area, and the privacy note.

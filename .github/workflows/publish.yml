@@ -1,0 +1,68 @@
+# Publishes the site on Netlify after the checks pass. Editor saves are tagged [skip ci] (see skip_ci in
+# public/admin/config.yml), so they don't each start a paid Netlify build. This runs when:
+#  - someone clicks Publish Changes in the editor (it sends the `sveltia-cms-publish` event),
+#  - every night, if the live site is behind GitHub (a safety net for a forgotten Publish),
+#  - or by hand: Actions > Publish > Run workflow.
+# Setup: Netlify > Project configuration > Build & deploy > Build hooks > Add build hook (branch: main),
+# then GitHub > Settings > Secrets and variables > Actions > New repository secret NETLIFY_BUILD_HOOK = that URL.
+# Once the custom domain is live, optionally add a repository variable SITE_URL (e.g. https://faskefoods.com).
+name: Publish
+
+on:
+  repository_dispatch:
+    types: [sveltia-cms-publish]
+  schedule:
+    - cron: '17 8 * * *' # about 3–4am New York time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish # repeated clicks while one run is going collapse into the newest
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://faskefoods.netlify.app' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Anything new to publish?
+        id: changes
+        run: |
+          live=$(curl -fsSL --max-time 20 "$SITE_URL/version.txt" | tr -d '[:space:]' || true)
+          echo "Live site is at '${live}'; GitHub main is at ${GITHUB_SHA}"
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          elif ! printf '%s' "$live" | grep -Eq '^[0-9a-f]{40}$'; then
+            # Never spend a build on a guess: if the live version can't be read, skip and say so.
+            echo "::warning::Couldn't read $SITE_URL/version.txt, so the nightly check skipped publishing."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif [ "$live" = "$GITHUB_SHA" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"; echo "Nothing new, skipping."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"; echo "Unpublished editor saves found, publishing."
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.changes.outputs.publish == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.changes.outputs.publish == 'true'
+        run: npm ci
+      - name: Check the content and build (a broken save stops here with a readable error, and the live site stays as it is)
+        if: steps.changes.outputs.publish == 'true'
+        run: npx astro check && npm run build
+      - name: Ask Netlify to deploy the latest main
+        if: steps.changes.outputs.publish == 'true'
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::error::Add the NETLIFY_BUILD_HOOK secret (see the top of this file)."; exit 1; fi
+          curl -fsS -X POST -d '{}' "$HOOK" > /dev/null
+          echo "Netlify build started; the site updates in a minute or two."

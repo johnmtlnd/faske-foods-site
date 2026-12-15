@@ -13,11 +13,14 @@ That's it. You'll see your pages, services, questions and photos down the left s
 
 1. Click what you want to change, for example **Pages > Home page**.
 2. Edit the text or swap a photo. A preview shows alongside.
-3. Click **Save**.
+3. Click **Save**. Saving keeps your work but doesn't put it on the website yet, so save as often as you like.
+4. When you're done with all your changes, click **Publish Changes** at the top of the editor.
 
-Your change is live in about a minute. If you don't see it, refresh the page.
+Your changes are live a few minutes later. If you don't see them, refresh the page. If you forget to publish, the site publishes your saved changes overnight anyway.
 
-Each Save publishes the whole site, so finish everything you want to change on a page, then save once.
+For a single urgent fix, the arrow next to **Save** has **Save and Publish**, which does both in one go.
+
+Why the extra button: each publish rebuilds the whole site, and the hosting plan allows a limited number of those a month. One Publish for a batch of edits keeps you well inside it. (Deleting something is the exception: that goes live right away.)
 
 Every save is kept, so nothing is ever truly lost. If you change something by mistake, tell your developer and it can be rolled back.
 

@@ -7,6 +7,9 @@ backend:
   repo: johnmtlnd/faske-foods-site
   branch: main
   base_url: https://api.netlify.com # Netlify handles the GitHub sign-in (see README > Editor sign-in)
+  # Saves don't rebuild the site one by one (each build costs Netlify credits). Saves are tagged [skip ci];
+  # the editor's Publish Changes button starts .github/workflows/publish.yml, which checks and deploys them all at once.
+  skip_ci: true
   commit_messages:
     create: 'Add {{collection}} “{{slug}}” (via editor)'
     update: 'Update {{collection}} “{{slug}}” (via editor)'
