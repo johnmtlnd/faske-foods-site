@@ -9,12 +9,12 @@ hero:
   photos:
     - image: /src/assets/uploads/hero-flowers.jpg
       alt: A market bag overflowing with flowers and greens
-    - image: /src/assets/uploads/hero-brandon.jpg
+    - image: /src/assets/uploads/img_0140.webp
       alt: Brandon Faske smiling in his kitchen
     - image: /src/assets/uploads/faske-35.webp
       alt: A blurred hand pointing at fresh produce at a farmers market.
 intro:
-  heading: Good food, for you
+  heading: Good food, for you.
   body: Faske Foods brings locally-sourced, seasonally-inspired meals from your kitchen to your table. Whether you need help with weekly meal prep, a chef for a dinner party, postpartum meals, or another culinary needs, Faske Foods takes care of the cooking, because life is busy, and you deserve it.
 inquiry:
   heading: Let’s talk food
