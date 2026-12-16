@@ -3,8 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import Testimonials from '../components/Testimonials.astro';
-import table from '../assets/uploads/table-illustration.webp';
-import street from '../assets/uploads/brandon-street.jpg';
+import table from '../assets/site/table-illustration.webp';
 import { getPage, getServices, getTestimonials, getSite } from '../lib/content';
 import { pos } from '../lib/layout';
 import { page as webPage } from '../lib/schema';
@@ -51,7 +50,7 @@ const desc = home.seo.description ?? site.defaultDescription;
   <section class="handle" aria-labelledby="handle-title">
     <h2 id="handle-title" class="display h-mobile">I’ll handle the cooking.</h2>
     <div class="comp">
-      <Image class="photo" src={street} alt="Brandon walking home from the market with groceries" widths={[480, 900]} sizes="(max-width: 800px) 75vw, 30vw" loading="lazy" style={pos([35.28, 9.73, 29.44, 75.73], [13.45, 3.49, 73.1, 93.02], '--r:48px')} />
+      {home.cooking && <Image class="photo" src={home.cooking.image} alt={home.cooking.alt} widths={[480, 900]} sizes="(max-width: 800px) 75vw, 30vw" loading="lazy" style={pos([35.28, 9.73, 29.44, 75.73], [13.45, 3.49, 73.1, 93.02], '--r:48px')} />}
       <span class="part l" aria-hidden="true">I’ll handle</span>
       <span class="part r" aria-hidden="true">the cooking.</span>
       <img src="/brand/diamond-sand.svg" alt="" width="189" height="189" loading="lazy" style={pos([58.68, 15.88, 13.13], [69, 4.65, 30.4])}>

@@ -64,6 +64,8 @@ const pages = defineCollection({
         })
         .optional(),
       intro: z.object({ heading: z.string(), body: z.string() }).optional(),
+      /** Home: the tall photo in the “I’ll handle the cooking” section. */
+      cooking: z.object({ image: image(), alt: z.string().min(3) }).optional(),
       banner: z.object({ text: z.string(), image: image() }).optional(),
       portrait: z.object({ image: image(), alt: z.string().min(3) }).optional(),
       bio: opt(z.string()),

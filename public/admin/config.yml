@@ -22,7 +22,9 @@ display_url: https://faskefoods.com
 logo_url: /favicon.svg
 app_title: Faske Foods Editor
 
-# All photos live in one library so any photo can be reused anywhere.
+# All photos live in one library so any photo can be reused anywhere. Images the code loads directly
+# (illustrations in the footer, home page and inquiry form) live in src/assets/site instead, out of the
+# editor's reach, so deleting a photo here can never remove one of them.
 media_folder: src/assets/uploads
 public_folder: /src/assets/uploads
 media_libraries:
@@ -79,6 +81,13 @@ collections:
             fields:
               - { name: heading, label: Heading, widget: string }
               - { name: body, label: Text, widget: text }
+          - name: cooking
+            label: “I’ll handle the cooking” photo
+            widget: object
+            hint: 'The tall photo between the words “I’ll handle” and “the cooking.” Use a portrait (upright) photo; it’s trimmed to a rounded rectangle about 2 wide by 3 tall, so keep the person near the middle.'
+            fields:
+              - *photo
+              - *alt
           - name: inquiry
             label: Inquiry form
             widget: object

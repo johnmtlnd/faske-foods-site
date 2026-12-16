@@ -16,6 +16,9 @@ hero:
 intro:
   heading: Good food, for you.
   body: Faske Foods brings locally-sourced, seasonally-inspired meals from your kitchen to your table. Whether you need help with weekly meal prep, a chef for your next dinner party, or meals during your postpartum period, Faske Foods takes care of the cooking. Because life is busy, and you deserve it.
+cooking:
+  image: /src/assets/uploads/candid-street-walk-with-a-bouquet.webp
+  alt: Brandon crossing a city street with a bouquet of flowers and a bag of greens
 inquiry:
   heading: Let’s talk food
   body: I’d love to cook for you. Tell me what kind of help you’re looking for, and I’ll reach out personally.

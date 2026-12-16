@@ -4,7 +4,9 @@ Hi Brandon. This is everything you need to keep the site fresh yourself. No code
 
 ## Signing in
 
-1. Go to **yourdomain.com/admin** (bookmark it).
+The first time only: GitHub emails you an invitation to the website's project, and it also shows up at github.com/notifications. Click **Accept invitation**. The editor won't let you save until you do.
+
+1. Go to **faskefoods.com/admin** (bookmark it).
 2. Click **Sign in with GitHub** and approve the first time it asks.
 
 That's it. You'll see your pages, services, questions and photos down the left side.
@@ -28,7 +30,7 @@ Every save is kept, so nothing is ever truly lost. If you change something by mi
 
 | In the editor | What it controls |
 | --- | --- |
-| **Pages > Home page** | The top collage photos (three or four), the "Good food, for you" text, the inquiry form wording, and the "What happens next" steps people see after they send it. |
+| **Pages > Home page** | The top collage photos (three or four), the "Good food, for you" text, the photo in "I'll handle the cooking", the inquiry form wording, and the "What happens next" steps people see after they send it. |
 | **Pages > Story page** | Your portrait, your story, and the Join the Table section. |
 | **Pages > Services page** | The headline, banner photo and overview text. |
 | **Pages > Gallery** | Add, remove and drag photos into order. The layout arranges itself. |
@@ -42,6 +44,7 @@ Every save is kept, so nothing is ever truly lost. If you change something by mi
 - Upload straight from your phone. Photos are resized automatically, so big files are fine.
 - **Always describe the photo** in the box underneath, like "Roast chicken with lemons on a blue platter". It helps people who use screen readers, and it helps Google show your food in image search.
 - Gallery: the first photo shows largest, so pick a wide one.
+- **To replace a photo, swap it on the page first**, then delete the old one from the photo library if you like. Deleting a photo that a page still uses stops the site from updating until it's fixed. (The live site stays as it was, so nothing breaks for visitors.)
 
 ## Testimonials
 
