@@ -18,7 +18,7 @@ const logo = logoSvg
 ---
 <a class="skip" href="#main">Skip to content</a>
 {a.show && a.text && (
-  <p class="announce">{a.link ? <a href={a.link}>{a.text}</a> : a.text}</p>
+  <p class="announce"><span data-edit="_singletons/site:announcement.text">{a.link ? <a href={a.link}>{a.text}</a> : a.text}</span></p>
 )}
 <header class:list={['site-header', { 'on-dark': dark }]}>
   <div class="bar">

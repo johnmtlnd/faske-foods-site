@@ -1,5 +1,6 @@
 ---
-interface Props { items: { id: string; data: { quote: string; name: string; context?: string } }[] }
+import { editId } from '../lib/content';
+interface Props { items: { id: string; filePath?: string; data: { quote: string; name: string; context?: string } }[] }
 const { items } = Astro.props;
 ---
 {items.length > 0 && (
@@ -9,8 +10,8 @@ const { items } = Astro.props;
       {items.map((t) => (
         <li>
           <figure>
-            <blockquote><p>“{t.data.quote}”</p></blockquote>
-            <figcaption><strong>{t.data.name}</strong>{t.data.context && <span>{t.data.context}</span>}</figcaption>
+            <blockquote><p data-edit={`testimonials/${editId(t)}:quote`}>“{t.data.quote}”</p></blockquote>
+            <figcaption><strong data-edit={`testimonials/${editId(t)}:name`}>{t.data.name}</strong>{t.data.context && <span data-edit={`testimonials/${editId(t)}:context`}>{t.data.context}</span>}</figcaption>
           </figure>
         </li>
       ))}

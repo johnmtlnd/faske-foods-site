@@ -47,7 +47,7 @@ const heroPhotos = [
   <section class="hero gal-hero" aria-labelledby="gallery-title">
     <div class="comp">
       {heroPhotos.map((h) => (
-        <Image class="photo" src={photos[h.i].image} alt="" width={420} loading="eager" data-speed={h.speed} style={pos(h.d as any, h.m as any, `--ar:${h.ar}`)} />
+        <Image class="photo" src={photos[h.i].image} alt="" data-edit={`pages/gallery:photos.${h.i}.image`} width={420} loading="eager" data-speed={h.speed} style={pos(h.d as any, h.m as any, `--ar:${h.ar}`)} />
       ))}
       <h1 id="gallery-title">Gallery</h1>
     </div>
@@ -59,7 +59,7 @@ const heroPhotos = [
         return (
           <li style={`--c:${c};--s:${s};--r:${row};--mt:${mt}px;--ar:${ar};--ms:${big ? 2 : 1};--mmt:${big || n % 2 === 0 ? 0 : 56}px`}>
             <button type="button" data-drift={drift} data-full={full} aria-label={`View larger: ${photo.alt}`}>
-              <Image src={photo.image} alt={photo.alt} widths={big ? [600, 900, 1400] : [360, 600, 900]} sizes={big ? '(max-width: 800px) 92vw, 56vw' : '(max-width: 800px) 46vw, 30vw'} loading="lazy" />
+              <Image src={photo.image} alt={photo.alt} data-edit={`pages/gallery:photos.${n}.image`} widths={big ? [600, 900, 1400] : [360, 600, 900]} sizes={big ? '(max-width: 800px) 92vw, 56vw' : '(max-width: 800px) 46vw, 30vw'} loading="lazy" />
             </button>
           </li>
         );

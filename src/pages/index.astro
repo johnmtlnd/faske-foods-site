@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import Testimonials from '../components/Testimonials.astro';
 import table from '../assets/site/table-illustration.webp';
-import { getPage, getServices, getTestimonials, getSite } from '../lib/content';
+import { getPage, getServices, getTestimonials, getSite, editId } from '../lib/content';
 import { pos } from '../lib/layout';
 import { page as webPage } from '../lib/schema';
 
@@ -30,7 +30,7 @@ const desc = home.seo.description ?? site.defaultDescription;
     <h1 id="hero-title" class="sr-only">{site.businessName}: {site.city} private chef {site.chefName}</h1>
     <div class="comp">
       {photos.slice(0, slots.length).map((p, i) => (
-        <Image class="photo" src={p.image} alt={p.alt} widths={[400, slots[i].w, slots[i].w * 1.5]} sizes={sizes(slots[i])}
+        <Image class="photo" src={p.image} alt={p.alt} data-edit={`pages/home:hero.photos.${i}.image`} widths={[400, slots[i].w, slots[i].w * 1.5]} sizes={sizes(slots[i])}
           loading="eager" fetchpriority={i === 1 ? 'high' : 'auto'} data-speed={slots[i].speed}
           style={pos(slots[i].d as any, slots[i].m as any)} />
       ))}
@@ -42,15 +42,15 @@ const desc = home.seo.description ?? site.defaultDescription;
   {home.intro && (
     <section class="goodfood reveal" aria-labelledby="goodfood-title">
       <Image class="illo" src={table} alt="" width={646} />
-      <h2 id="goodfood-title" class="display">{home.intro.heading}</h2>
-      <p class="lead">{home.intro.body}</p>
+      <h2 id="goodfood-title" class="display" data-edit="pages/home:intro.heading">{home.intro.heading}</h2>
+      <p class="lead" data-edit="pages/home:intro.body">{home.intro.body}</p>
     </section>
   )}
 
   <section class="handle" aria-labelledby="handle-title">
     <h2 id="handle-title" class="display h-mobile">I’ll handle the cooking.</h2>
     <div class="comp">
-      {home.cooking && <Image class="photo" src={home.cooking.image} alt={home.cooking.alt} widths={[480, 900]} sizes="(max-width: 800px) 75vw, 30vw" loading="lazy" style={pos([35.28, 9.73, 29.44, 75.73], [13.45, 3.49, 73.1, 93.02], '--r:48px')} />}
+      {home.cooking && <Image class="photo" src={home.cooking.image} alt={home.cooking.alt} data-edit="pages/home:cooking.image" widths={[480, 900]} sizes="(max-width: 800px) 75vw, 30vw" loading="lazy" style={pos([35.28, 9.73, 29.44, 75.73], [13.45, 3.49, 73.1, 93.02], '--r:48px')} />}
       <span class="part l" aria-hidden="true">I’ll handle</span>
       <span class="part r" aria-hidden="true">the cooking.</span>
       <img src="/brand/diamond-sand.svg" alt="" width="189" height="189" loading="lazy" style={pos([58.68, 15.88, 13.13], [69, 4.65, 30.4])}>
@@ -65,10 +65,10 @@ const desc = home.seo.description ?? site.defaultDescription;
     <h2 id="cards-title" class="sr-only">Ways to work together</h2>
     {services.map((s) => (
       <article class="card reveal">
-        <Image src={s.data.photo} alt={s.data.photoAlt} widths={[400, 700]} sizes="(max-width: 1100px) 90vw, 341px" loading="lazy" />
+        <Image src={s.data.photo} alt={s.data.photoAlt} data-edit={`services/${editId(s)}:photo`} widths={[400, 700]} sizes="(max-width: 1100px) 90vw, 341px" loading="lazy" />
         <div class="body">
-          <h3>{s.data.title}</h3>
-          <p>{s.data.card}</p>
+          <h3 data-edit={`services/${editId(s)}:title`}>{s.data.title}</h3>
+          <p data-edit={`services/${editId(s)}:card`}>{s.data.card}</p>
           <a class="btn btn--light" href={`#inquire-${s.id}`} data-service={s.id}>Inquire<span class="sr-only"> about {s.data.title}</span></a>
         </div>
       </article>

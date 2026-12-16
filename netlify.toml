@@ -32,10 +32,11 @@
     X-Permitted-Cross-Domain-Policies = "none"
 
 # The editor needs to talk to GitHub (content), Netlify (sign-in) and open a sign-in popup.
+# /admin: frame-src blob: lets the editor draw its styled preview (public/admin/preview.css) in its own frame
 [[headers]]
   for = "/admin/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' blob: https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com https://*.githubusercontent.com https://api.netlify.com https://unpkg.com https://cdn.jsdelivr.net; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self' blob:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' blob: https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com https://*.githubusercontent.com https://api.netlify.com https://unpkg.com https://cdn.jsdelivr.net; frame-src 'self' blob: https://www.youtube-nocookie.com; worker-src 'self' blob:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-cache"
 

@@ -27,18 +27,18 @@ const socials = ([['Instagram', site.instagram], ['Substack', site.substack]] as
         <h2 id="ft-connect">Connect</h2>
         <ul aria-labelledby="ft-connect">
           {socials.map(([name, url]) => ext(url)
-            ? <li><a href={url} rel="noopener me" target="_blank">{name}<span class="sr-only"> (opens in a new tab)</span></a></li>
+            ? <li><a href={url} data-edit={`_singletons/site:${name.toLowerCase()}`} rel="noopener me" target="_blank">{name}<span class="sr-only"> (opens in a new tab)</span></a></li>
             : <li><a href="#" data-placeholder>{name}</a></li>)}
-          {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
+          {site.email && <li><a href={`mailto:${site.email}`} data-edit="_singletons/site:email">Email</a></li>}
           <li><a href="/#inquire">Inquire</a></li>
         </ul>
       </div>
       {ext(site.partiful) && (
-        <a class="postcard-peek" href={site.partiful} target="_blank" rel="noopener">
+        <a class="postcard-peek" data-edit="_singletons/site:partiful" href={site.partiful} target="_blank" rel="noopener">
           <Image src={postcards} alt="Join the Table: grab a seat at a weekly Faske Foods dinner (opens Partiful in a new tab)" widths={[400, 800]} sizes="(max-width: 900px) 330px, 560px" loading="lazy" />
         </a>
       )}
-      <p class="legal legal--copy">&copy; {year} {site.businessName}<br>{site.city}, New York</p>
+      <p class="legal legal--copy">&copy; {year} <span data-edit="_singletons/site:businessName">{site.businessName}</span><br><span data-edit="_singletons/site:city">{site.city}</span>, New York</p>
       <ul class="legal legal--links" aria-label="Legal"><li><a href="/privacy/">Privacy</a></li><li><a href="/accessibility/">Accessibility</a></li></ul>
     </div>
   </div>

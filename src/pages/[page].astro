@@ -16,7 +16,7 @@ const title = entry.seo.title ?? `${entry.hero?.heading} | ${site.businessName}`
 ---
 <Base page={Astro.params.page!} title={title} description={entry.seo.description} keywords={entry.seo.keywords} schema={[webPage(site, 'WebPage', path, title, entry.seo.description ?? '')]}>
   <article class="prose-page">
-    <h1 class="display">{entry.hero?.heading}</h1>
-    <div class="prose" set:html={md(entry.body)} />
+    <h1 class="display" data-edit={`pages/${Astro.params.page}:hero.heading`}>{entry.hero?.heading}</h1>
+    <div class="prose" data-edit={`pages/${Astro.params.page}:body`} set:html={md(entry.body)} />
   </article>
 </Base>

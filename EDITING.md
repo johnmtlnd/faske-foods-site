@@ -14,7 +14,7 @@ That's it. You'll see your pages, services, questions and photos down the left s
 ## Making a change
 
 1. Click what you want to change, for example **Pages > Home page**.
-2. Edit the text or swap a photo. A preview shows alongside.
+2. Edit the text or swap a photo. The preview alongside shows it in the site's fonts and colours. Longer sections fold up into a one-line summary; click one to open it.
 3. Click **Save**. Saving keeps your work but doesn't put it on the website yet, so save as often as you like.
 4. When you're done with all your changes, click **Publish Changes** at the top of the editor.
 
@@ -24,7 +24,21 @@ For a single urgent fix, the arrow next to **Save** has **Save and Publish**, wh
 
 Why the extra button: each publish rebuilds the whole site, and the hosting plan allows a limited number of those a month. One Publish for a batch of edits keeps you well inside it. (Deleting something is the exception: that goes live right away.)
 
+If a box turns red when you save, the editor is catching something that would break the site, like a link without `https://` or a photo description that's too short. Fix it and save again.
+
 Every save is kept, so nothing is ever truly lost. If you change something by mistake, tell your developer and it can be rolled back.
+
+## Changing something you see on the site
+
+The quickest way to find the right box:
+
+1. Go to **faskefoods.com/?edit** (bookmark it). Dotted outlines appear around everything you can change, and a bar at the bottom says **Edit mode**.
+2. Click (or tap) the thing you want to change. The editor opens in its own tab with the cursor already in that box.
+3. Change it, **Save** and **Publish Changes** as usual. The site shows the change once it's published.
+
+Edit mode stays on in that browser, so you can keep moving around the site and clicking things. Links and menus without an outline work as normal. Click **Done** in the bar to switch it off. Visitors never see any of this.
+
+Not everything is on the page to click: the thank-you message and the "How did you hear about me?" choices live under **Pages > Home page > Inquiry form**. A few words are part of the design rather than content, like "I'll handle the cooking.", "Kind words" and the "Inquire" buttons; ask your developer if you'd like those changed.
 
 ## What you can change
 
@@ -39,12 +53,16 @@ Every save is kept, so nothing is ever truly lost. If you change something by mi
 | **Kind words** | Client testimonials. |
 | **Settings** | Your Instagram, Substack and Partiful links, the areas you serve, search keywords, and the announcement strip. |
 
+**Changing the order** of services, questions or testimonials: open the list, click **Reorder**, use the arrows (or drag), then click **Done**. Like a save, it goes live when you publish. Anything marked "(hidden)" or "(not published yet)" in a list isn't on the site; **Filter** shows just those.
+
 ## Photos
 
 - Upload straight from your phone. Photos are resized automatically, so big files are fine.
 - **Always describe the photo** in the box underneath, like "Roast chicken with lemons on a blue platter". It helps people who use screen readers, and it helps Google show your food in image search.
 - Gallery: the first photo shows largest, so pick a wide one.
-- **To replace a photo, swap it on the page first**, then delete the old one from the photo library if you like. Deleting a photo that a page still uses stops the site from updating until it's fixed. (The live site stays as it was, so nothing breaks for visitors.)
+- **Swapped a photo? Update its description too**, so it describes the new one.
+- Gallery: photos 2, 4, 6 and 15 also appear in the collage at the top of the Gallery page.
+- **To replace a photo, swap it on the page first**, then delete the old one from the photo library if you like. The editor won't delete a photo a page still uses; under **Assets**, the photo's info shows where it's used.
 
 ## Testimonials
 

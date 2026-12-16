@@ -1,16 +1,17 @@
 ---
 import { md } from '../lib/text';
-interface Props { heading: string; faqs: { id: string; data: { question: string }; body?: string }[] }
+import { editId } from '../lib/content';
+interface Props { heading: string; faqs: { id: string; filePath?: string; data: { question: string }; body?: string }[] }
 const { heading, faqs } = Astro.props;
 ---
 {faqs.length > 0 && (
   <section class="faq" id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title" class="h1">{heading}</h2>
+    <h2 id="faq-title" class="h1" data-edit="pages/services:faqHeading">{heading}</h2>
     <div class="faq-list">
       {faqs.map((f) => (
         <details name="faq" id={`faq-${f.id}`}>
-          <summary><span>{f.data.question}</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="answer" set:html={md(f.body)} />
+          <summary><span data-edit={`faq/${editId(f)}:question`}>{f.data.question}</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="answer" data-edit={`faq/${editId(f)}:body`} set:html={md(f.body)} />
         </details>
       ))}
     </div>

@@ -9,6 +9,22 @@ const store = {
   del: (k: string) => { try { sessionStorage.removeItem(k); } catch { /* private mode */ } },
 };
 
+/* ---------- Edit mode (for the site owner) ----------
+   /?edit switches it on in this browser, /?edit=off (or its Done button) switches it off. The code lives in
+   edit.ts and is only downloaded while it's on. */
+{
+  const url = new URL(location.href);
+  const q = url.searchParams.get('edit');
+  let on = false;
+  try {
+    if (q !== null) q === 'off' ? localStorage.removeItem('faske-edit') : localStorage.setItem('faske-edit', '1');
+    // It only stays on in a browser that has signed in to the editor, so a shared ?edit link affects one page view
+    on = (q !== null && q !== 'off') || (localStorage.getItem('faske-edit') === '1' && !!localStorage.getItem('sveltia-cms.user'));
+  } catch { /* private mode */ }
+  if (q !== null) { url.searchParams.delete('edit'); history.replaceState(history.state, '', url); }
+  if (on) import('./edit');
+}
+
 /* ---------- Header ---------- */
 const hdr = $('.site-header');
 const hero = $('.hero');

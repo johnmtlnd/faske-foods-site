@@ -15,8 +15,8 @@ const has = (id: string) => services.some((s) => s.id === id);
       <Image src={host} alt="" width={520} loading="lazy" />
       <div>
         <p class="eyebrow greeting" data-greeting aria-hidden="true">Hello there</p>
-        <h2 id="inquire-title" class="h1">{copy.heading}</h2>
-        <p class="lead">{copy.body}</p>
+        <h2 id="inquire-title" class="h1" data-edit="pages/home:inquiry.heading">{copy.heading}</h2>
+        <p class="lead" data-edit="pages/home:inquiry.body">{copy.body}</p>
       </div>
     </div>
 
