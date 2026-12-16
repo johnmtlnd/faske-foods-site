@@ -60,7 +60,8 @@ h1,h2,h3,p{margin:0}
 .site-header.scrolled::before{opacity:1}
 .site-header.on-dark{color:var(--muslin)}
 .site-header.on-dark::before{opacity:0}
-.site-header.on-dark .nav a,.site-header.on-dark .nav>.dropdown>button{color:var(--muslin)}
+/* Only the top-level links go light; the Services menu is a white card, so its text stays dark */
+.site-header.on-dark .nav>a,.site-header.on-dark .nav>.dropdown>button{color:var(--muslin)}
 .site-header .bar{transition:height .2s}
 .site-header.scrolled .bar{height:84px}
 body.hero-under-header .hero{margin-top:-114px;padding-top:114px}
@@ -76,7 +77,7 @@ body.hero-under-header .hero{margin-top:-114px;padding-top:114px}
 .dropdown{position:relative}
 .dropdown svg{transition:transform .15s}
 .dropdown button[aria-expanded=true] svg{transform:rotate(180deg)}
-.dropdown-menu{position:absolute;top:100%;left:-20px;min-width:290px;margin:0;padding:12px;list-style:none;background:var(--white);border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.dropdown-menu{position:absolute;top:100%;left:-20px;min-width:290px;margin:0;padding:12px;list-style:none;background:var(--white);color:var(--ink);border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
 .dropdown-menu[hidden]{display:none}
 .dropdown-menu a{display:block;padding:12px;border-radius:12px;text-transform:none;letter-spacing:0}
 .dropdown-menu a:hover{background:var(--sand-100);text-decoration:none}
