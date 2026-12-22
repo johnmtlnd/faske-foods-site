@@ -5,8 +5,8 @@ seo:
     - private chef food photos
     - Brooklyn dinner party
 photos:
-  - image: /src/assets/uploads/gallery-05.jpg
-    alt: A dinner table from above, with plates, glasses, and flowers
+  - image: /src/assets/uploads/gallery-15.jpg
+    alt: Seared fish over corn in broth
   - image: /src/assets/uploads/gallery-29.jpg
     alt: A pain au chocolat on a gingham plate
   - image: /src/assets/uploads/gallery-01.jpg
@@ -19,6 +19,8 @@ photos:
     alt: Two sourdough loaves on a cooling rack
   - image: /src/assets/uploads/gallery-09.jpg
     alt: Roasted peppers with anchovies on a platter
+  - image: /src/assets/uploads/gallery-05.jpg
+    alt: A dinner table from above, with plates, glasses, and flowers
   - image: /src/assets/uploads/chatgpt-image-dec-15-2026-09_00_27-am.webp
     alt: Shrimp + Pomelo Salad
   - image: /src/assets/uploads/gallery-03.jpg
@@ -37,8 +39,6 @@ photos:
     alt: Chicken with capers and roasted peppers
   - image: /src/assets/uploads/gallery-04.jpg
     alt: Rosemary focaccia with flaky salt
-  - image: /src/assets/uploads/gallery-15.jpg
-    alt: Seared fish over corn in broth
   - image: /src/assets/uploads/gallery-26.jpg
     alt: Roasted potatoes, arugula, and sliced steak on a shared table
   - image: /src/assets/uploads/gallery-11.jpg
