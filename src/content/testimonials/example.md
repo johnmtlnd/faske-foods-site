@@ -1,7 +1,7 @@
 ---
-quote: Replace this with a real client quote once you have their permission to publish it.
-name: Client first name
-context: Weekly meal prep, Park Slope
-approved: false
+quote: “Brandon learns your needs - be it flavor preferences or accommodating dietary restrictions - and you enjoy meals that are truly personalized. He also keeps it interesting and every week there’s something new!”
+name: Thomas C.
+context: Weekly Meal Prep, Greenwich Village
+approved: true
 order: 1
 ---
