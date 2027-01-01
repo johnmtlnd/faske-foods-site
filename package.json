@@ -18,17 +18,17 @@
     "preview:artifact": "node scripts/make-preview.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/fraunces": "^5.3.1",
-    "astro": "^7.4.14",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource-variable/fraunces": "^6.0.2",
+    "astro": "^7.5.4",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@sveltia/cms": "^5.7.0",
+    "@sveltia/cms": "^5.26.3",
     "axe-core": "^4.14.1",
-    "playwright-core": "^1.65.2",
-    "typescript": "^5.9.3"
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
   }
 }
